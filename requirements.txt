@@ -5,6 +5,9 @@ beautifulsoup4>=4.12
 python-dateutil>=2.8
 pydantic>=2.0
 googlenewsdecoder>=0.2.1
+# googlenewsdecoder 0.2.x masih import `selectolax.parser` (Modest backend).
+# selectolax 1.0 menghapus backend itu dan membuat scraper gagal saat import.
+selectolax>=0.4,<1.0
 trafilatura>=2.0  # purpose-built article body extraction (better than custom selectors)
 
 # BigQuery loader

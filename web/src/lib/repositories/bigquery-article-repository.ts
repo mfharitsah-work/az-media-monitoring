@@ -88,6 +88,22 @@ function normalizeRow(row: Record<string, BQValue>): Article {
   });
 }
 
+function logRepositoryError(context: string, error: unknown) {
+  console.error(`[bigquery-article-repository] ${context}`, error);
+}
+
+function normalizeRows(rows: Record<string, BQValue>[]): Article[] {
+  const articles: Article[] = [];
+  for (const row of rows) {
+    try {
+      articles.push(normalizeRow(row));
+    } catch (error) {
+      logRepositoryError(`Skipping invalid article row: ${normString(row.id) ?? "unknown-id"}`, error);
+    }
+  }
+  return articles;
+}
+
 /**
  * Fetch SEMUA artikel sekali. Cached —
  * semua method lain derive dari sini. Invalidasi via revalidateTag("articles").
@@ -100,22 +116,27 @@ interface Snapshot {
 
 const loadSnapshot = unstable_cache(
   async (): Promise<Snapshot> => {
-    const sql = `
-      SELECT
-        id,
-        headline, headline_id,
-        url, date, source,
-        summary, summary_id,
-        category, subcategory, sentiment,
-        keywords, keywords_id,
-        city, province,
-        language, scraped_at
-      FROM ${tbl("articles_latest")}
-      ORDER BY date DESC
-    `;
-    const [rows] = await bq().query({ query: sql });
-    const articles = rows.map(normalizeRow);
-    return { articles };
+    try {
+      const sql = `
+        SELECT
+          id,
+          headline, headline_id,
+          url, date, source,
+          summary, summary_id,
+          category, subcategory, sentiment,
+          keywords, keywords_id,
+          city, province,
+          language, scraped_at
+        FROM ${tbl("articles_latest")}
+        ORDER BY date DESC
+      `;
+      const [rows] = await bq().query({ query: sql });
+      const articles = normalizeRows(rows as Record<string, BQValue>[]);
+      return { articles };
+    } catch (error) {
+      logRepositoryError("Failed to load article snapshot", error);
+      return { articles: [] };
+    }
   },
   ["articles-snapshot"],
   { revalidate: CACHE_TTL_SEC, tags: [CACHE_TAG] },
@@ -139,29 +160,34 @@ interface CompetitorSnapshot {
 
 const loadCompetitorSnapshot = unstable_cache(
   async (): Promise<CompetitorSnapshot> => {
-    const sql = `
-      SELECT url, company, source, published_at
-      FROM ${tbl("competitor_news_articles_latest")}
-      ORDER BY published_at DESC
-    `;
-    const legacySql = `
-      SELECT url, company, source, published_at
-      FROM ${tbl("competitor_articles_latest")}
-      ORDER BY published_at DESC
-    `;
-    let rows;
     try {
-      [rows] = await bq().query({ query: sql });
-    } catch {
-      [rows] = await bq().query({ query: legacySql });
+      const sql = `
+        SELECT url, company, source, published_at
+        FROM ${tbl("competitor_news_articles_latest")}
+        ORDER BY published_at DESC
+      `;
+      const legacySql = `
+        SELECT url, company, source, published_at
+        FROM ${tbl("competitor_articles_latest")}
+        ORDER BY published_at DESC
+      `;
+      let rows;
+      try {
+        [rows] = await bq().query({ query: sql });
+      } catch {
+        [rows] = await bq().query({ query: legacySql });
+      }
+      const normalized: CompetitorRow[] = rows.map((r: Record<string, BQValue>) => ({
+        url: normString(r.url) ?? "",
+        company: normString(r.company) ?? "",
+        source: normString(r.source),
+        published_at: normString(r.published_at) ?? "",
+      }));
+      return { rows: normalized };
+    } catch (error) {
+      logRepositoryError("Failed to load competitor snapshot", error);
+      return { rows: [] };
     }
-    const normalized: CompetitorRow[] = rows.map((r: Record<string, BQValue>) => ({
-      url: normString(r.url) ?? "",
-      company: normString(r.company) ?? "",
-      source: normString(r.source),
-      published_at: normString(r.published_at) ?? "",
-    }));
-    return { rows: normalized };
   },
   ["competitor-snapshot"],
   { revalidate: CACHE_TTL_SEC, tags: [CACHE_TAG] },
@@ -196,6 +222,21 @@ function normalizeCompetitorNewsRow(row: Record<string, BQValue>): CompetitorNew
   });
 }
 
+function normalizeCompetitorNewsRows(rows: Record<string, BQValue>[]): CompetitorNewsArticle[] {
+  const articles: CompetitorNewsArticle[] = [];
+  for (const row of rows) {
+    try {
+      articles.push(normalizeCompetitorNewsRow(row));
+    } catch (error) {
+      logRepositoryError(
+        `Skipping invalid competitor news row: ${normString(row.id) ?? "unknown-id"}`,
+        error,
+      );
+    }
+  }
+  return articles;
+}
+
 const loadCompetitorNewsSnapshot = unstable_cache(
   async (): Promise<CompetitorNewsSnapshot> => {
     const sql = `
@@ -224,9 +265,10 @@ const loadCompetitorNewsSnapshot = unstable_cache(
     `;
     try {
       const [rows] = await bq().query({ query: sql });
-      const articles = rows.map(normalizeCompetitorNewsRow);
+      const articles = normalizeCompetitorNewsRows(rows as Record<string, BQValue>[]);
       return { articles };
-    } catch {
+    } catch (error) {
+      logRepositoryError("Failed to load competitor news snapshot", error);
       return { articles: [] };
     }
   },
