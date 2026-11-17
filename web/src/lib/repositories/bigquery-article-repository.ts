@@ -43,7 +43,15 @@ import type { ArticleRepository } from "./article-repository";
  */
 
 const CACHE_TTL_SEC = 24 * 60 * 60;
-const CACHE_TAG = "articles";
+
+/**
+ * Cache tags are split per data domain so invalidating one does not purge the
+ * other. The AZ scrape revalidates "articles"; the competitor workflow
+ * revalidates "competitors". Previously both shared one tag, so every
+ * competitor run also dropped the (much hotter) article snapshot.
+ */
+export const ARTICLES_CACHE_TAG = "articles";
+export const COMPETITORS_CACHE_TAG = "competitors";
 
 // =============================================================================
 // Snapshot loader — satu-satunya BQ query untuk data artikel
@@ -130,8 +138,20 @@ const loadSnapshot = unstable_cache(
         FROM ${tbl("articles_latest")}
         ORDER BY date DESC
       `;
+      const queryStart = Date.now();
       const [rows] = await bq().query({ query: sql });
+      const queryMs = Date.now() - queryStart;
+
+      const parseStart = Date.now();
       const articles = normalizeRows(rows as Record<string, BQValue>[]);
+      const parseMs = Date.now() - parseStart;
+
+      // Instrumentation: this runs ONLY on a cache miss (cold rebuild), so these
+      // numbers tell us what a user pays when the snapshot is not warm. Visible
+      // in Vercel function logs. Split query-vs-parse to know where time goes.
+      console.log(
+        `[bigquery-article-repository] articles snapshot cold-load: ${articles.length} rows | bq ${queryMs}ms | parse ${parseMs}ms`,
+      );
       return { articles };
     } catch (error) {
       logRepositoryError("Failed to load article snapshot", error);
@@ -139,7 +159,7 @@ const loadSnapshot = unstable_cache(
     }
   },
   ["articles-snapshot"],
-  { revalidate: CACHE_TTL_SEC, tags: [CACHE_TAG] },
+  { revalidate: CACHE_TTL_SEC, tags: [ARTICLES_CACHE_TAG] },
 );
 
 // =============================================================================
@@ -172,17 +192,22 @@ const loadCompetitorSnapshot = unstable_cache(
         ORDER BY published_at DESC
       `;
       let rows;
+      const queryStart = Date.now();
       try {
         [rows] = await bq().query({ query: sql });
       } catch {
         [rows] = await bq().query({ query: legacySql });
       }
+      const queryMs = Date.now() - queryStart;
       const normalized: CompetitorRow[] = rows.map((r: Record<string, BQValue>) => ({
         url: normString(r.url) ?? "",
         company: normString(r.company) ?? "",
         source: normString(r.source),
         published_at: normString(r.published_at) ?? "",
       }));
+      console.log(
+        `[bigquery-article-repository] competitor snapshot cold-load: ${normalized.length} rows | bq ${queryMs}ms`,
+      );
       return { rows: normalized };
     } catch (error) {
       logRepositoryError("Failed to load competitor snapshot", error);
@@ -190,7 +215,7 @@ const loadCompetitorSnapshot = unstable_cache(
     }
   },
   ["competitor-snapshot"],
-  { revalidate: CACHE_TTL_SEC, tags: [CACHE_TAG] },
+  { revalidate: CACHE_TTL_SEC, tags: [COMPETITORS_CACHE_TAG] },
 );
 
 interface CompetitorNewsSnapshot {
@@ -264,8 +289,17 @@ const loadCompetitorNewsSnapshot = unstable_cache(
       ORDER BY published_at DESC
     `;
     try {
+      const queryStart = Date.now();
       const [rows] = await bq().query({ query: sql });
+      const queryMs = Date.now() - queryStart;
+
+      const parseStart = Date.now();
       const articles = normalizeCompetitorNewsRows(rows as Record<string, BQValue>[]);
+      const parseMs = Date.now() - parseStart;
+
+      console.log(
+        `[bigquery-article-repository] competitor-news snapshot cold-load: ${articles.length} rows | bq ${queryMs}ms | parse ${parseMs}ms`,
+      );
       return { articles };
     } catch (error) {
       logRepositoryError("Failed to load competitor news snapshot", error);
@@ -273,8 +307,32 @@ const loadCompetitorNewsSnapshot = unstable_cache(
     }
   },
   ["competitor-news-snapshot"],
-  { revalidate: CACHE_TTL_SEC, tags: [CACHE_TAG] },
+  { revalidate: CACHE_TTL_SEC, tags: [COMPETITORS_CACHE_TAG] },
 );
+
+// =============================================================================
+// Cache warming — dipanggil dari /api/revalidate SETELAH revalidateTag.
+//
+// Tujuan: yang menanggung biaya cold-rebuild (query BQ + parse) adalah cron
+// (GitHub Actions), BUKAN visitor pertama. Setelah tag di-invalidate, memanggil
+// loader di sini memaksa re-query sehingga cache sudah panas saat user datang.
+// Best-effort: error di-log, tidak dilempar, supaya response revalidate tetap OK.
+// =============================================================================
+
+/** Re-populate article snapshot. Returns row count (untuk logging). */
+export async function warmArticleCache(): Promise<number> {
+  const { articles } = await loadSnapshot();
+  return articles.length;
+}
+
+/** Re-populate competitor snapshots (dua tabel, di-load paralel). */
+export async function warmCompetitorCaches(): Promise<number> {
+  const [snap, news] = await Promise.all([
+    loadCompetitorSnapshot(),
+    loadCompetitorNewsSnapshot(),
+  ]);
+  return snap.rows.length + news.articles.length;
+}
 
 // =============================================================================
 // In-memory filters & aggregations (pure functions atas snapshot)

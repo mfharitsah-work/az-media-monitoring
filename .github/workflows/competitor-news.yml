@@ -111,7 +111,7 @@ jobs:
       - name: Invalidate Vercel cache
         if: success() && env.VERCEL_URL != '' && env.REVALIDATE_SECRET != ''
         run: |
-          curl -X POST "${VERCEL_URL%/}/api/revalidate" \
+          curl -X POST "${VERCEL_URL%/}/api/revalidate?scope=competitors" \
             -H "Authorization: Bearer ${REVALIDATE_SECRET}" \
             -f -s -S
 

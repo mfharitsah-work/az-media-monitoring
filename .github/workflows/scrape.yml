@@ -106,7 +106,7 @@ jobs:
         # Beritahu Next.js drop cached articles. Step di-skip kalau secret belum di-set.
         if: success() && steps.scraper_output.outputs.has_rows == 'true' && env.VERCEL_URL != '' && env.REVALIDATE_SECRET != ''
         run: |
-          curl -X POST "${VERCEL_URL%/}/api/revalidate" \
+          curl -X POST "${VERCEL_URL%/}/api/revalidate?scope=articles" \
             -H "Authorization: Bearer ${REVALIDATE_SECRET}" \
             -f -s -S
 
