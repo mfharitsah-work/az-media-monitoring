@@ -5,8 +5,8 @@ name: Daily News Scrape & Load
 # Menit 17 dipilih supaya tidak tepat di awal jam, karena scheduled workflow
 # lebih rawan delay/drop saat load tinggi di menit 00.
 #
-# Scheduled run memakai dynamic scrape window dari pipeline_state:
-# last successful run -> now + buffer. Manual run bisa override `hours`.
+# Window scrape = 24 jam TETAP untuk scheduled maupun manual run.
+# Manual workflow_dispatch bisa override `hours` kalau perlu backfill.
 on:
   schedule:
     - cron: "17 0,6,12,18 * * *"
@@ -57,35 +57,32 @@ jobs:
         with:
           credentials_json: ${{ secrets.GCP_SA_JSON }}
 
-      - name: Compute scrape window
-        id: window
-        # Scheduled run tidak lagi fixed 24h. Window dihitung dari last success
-        # dengan buffer 3 jam, lalu di-clamp ke 6-48 jam.
-        run: |
-          HOURS="$(python compute_scrape_window.py \
-            --state-name daily_news_scrape \
-            --default-hours 24 \
-            --min-hours 6 \
-            --max-hours 120 \
-            --buffer-hours 3)"
-          echo "hours=${HOURS}" >> "$GITHUB_OUTPUT"
-          echo "Using dynamic scrape window: ${HOURS} hours"
-
       - name: Run scraper (fetch + LM analysis + ID/EN translation)
         # fetch_news.py produce dual-language output dalam satu Groq call per artikel.
-        # Manual workflow_dispatch bisa override hours/max_per_keyword.
-        # Scheduled run memakai hours dari step Compute scrape window.
+        # Window SCRAPE = 24 jam TETAP (tidak lagi dinamis dari pipeline_state).
+        # Alasan: window dinamis bisa membengkak sampai 120 jam setelah beberapa
+        # run gagal berturut-turut (state tidak maju → window makin besar →
+        # makin berat → makin pasti timeout lagi = spiral). 24h tetap memutus
+        # spiral itu dan membuat tiap run predictable & muat di timeout 25 menit.
+        # Manual workflow_dispatch tetap bisa override hours/max_per_keyword.
+        # Checkpoint per-keyword (fetch_news.py) bikin timeout tetap simpan data.
         run: |
           python fetch_news.py \
             --use-groq \
-            --hours "${{ github.event.inputs.hours || steps.window.outputs.hours }}" \
+            --hours "${{ github.event.inputs.hours || '24' }}" \
             --max-per-keyword "${{ github.event.inputs.max_per_keyword || '5' }}" \
             --output news.csv
 
       - name: Check scraper output
         id: scraper_output
+        # always(): step scraper bisa ke-CANCEL saat timeout 25 menit. Berkat
+        # checkpoint per-keyword, news.json tetap berisi artikel yang sempat
+        # ter-scrape. Jalankan check (dan Load di bawah) walau run ke-cancel
+        # supaya data parsial tetap masuk BigQuery — timeout ≠ nol data.
+        # Toleran kalau news.json belum sempat ditulis (0 keyword tuntas).
+        if: always()
         run: |
-          HAS_ROWS="$(python -c "import json; d=json.load(open('news.json', encoding='utf-8')); print('true' if len(d.get('articles', [])) > 0 else 'false')")"
+          HAS_ROWS="$(python -c "import json, os; p='news.json'; d=(json.load(open(p, encoding='utf-8')) if os.path.exists(p) else {}); print('true' if len(d.get('articles', [])) > 0 else 'false')")"
           echo "has_rows=${HAS_ROWS}" >> "$GITHUB_OUTPUT"
           echo "Scraper produced rows: ${HAS_ROWS}"
 
@@ -93,7 +90,8 @@ jobs:
         # bq_load.py skip gracefully kalau JSON kosong (0 artikel) dan exit 0.
         # Loader memakai non-DML dedup overwrite supaya overlap window tidak
         # menambah duplicate rows, dan tetap kompatibel dengan BigQuery free tier.
-        if: steps.scraper_output.outputs.has_rows == 'true'
+        # always(): muat data walau scraper ke-cancel (lihat Check output).
+        if: always() && steps.scraper_output.outputs.has_rows == 'true'
         run: python bq_load.py news.json
 
       - name: Update scrape state

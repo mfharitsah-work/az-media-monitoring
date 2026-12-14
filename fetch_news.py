@@ -183,7 +183,8 @@ def process_article(entry, fetch_body: bool, groq: GroqClient | None) -> dict | 
 
 
 def fetch_news(keywords: list[str], hours: int, fetch_body: bool,
-               groq: GroqClient | None, max_per_keyword: int = 5) -> list[dict]:
+               groq: GroqClient | None, max_per_keyword: int = 5,
+               checkpoint_path: str | None = None) -> list[dict]:
     """Iterate semua keyword (sudah priority-ordered di DEFAULT_KEYWORDS:
     AZ → Regulatory → Crisis), process artikel, return list.
 
@@ -191,6 +192,13 @@ def fetch_news(keywords: list[str], hours: int, fetch_body: bool,
     news (mis. 1 keyword "gempa AND rumah sakit" return 20 artikel mirip).
     Hitung berdasarkan artikel yang berhasil masuk all_articles (bukan
     LM-calls) — sederhana & predictable untuk coverage di BQ.
+
+    `checkpoint_path` — kalau diisi, tulis snapshot JSON setelah SETIAP keyword
+    selesai. Tujuannya: run yang di-SIGKILL di tengah jalan (mis. job Actions
+    kena timeout 25 menit karena Groq rate-limit) tetap meninggalkan file
+    berisi semua artikel sampai keyword terakhir yang tuntas — step Load bisa
+    memuatnya, jadi timeout tidak lagi berarti NOL data. Worst-case kehilangan
+    ≤ max_per_keyword artikel dari keyword yang sedang diproses.
 
     TPDLimitExceeded — Groq quota habis hari itu. Pipeline save partial dan
     exit graceful. Sisa keyword tidak diproses (sudah ke-skip duluan oleh
@@ -236,6 +244,11 @@ def fetch_news(keywords: list[str], hours: int, fetch_body: bool,
                     seen_article_ids.add(article["id"])
                     all_articles.append(article)
                     saved_for_kw += 1
+
+            # Checkpoint setelah tiap keyword tuntas: snapshot aman di disk
+            # supaya timeout/kill tidak menghapus progress (atomic write).
+            if checkpoint_path and all_articles:
+                save_json(all_articles, checkpoint_path, quiet=True)
     except TPDLimitExceeded as e:
         # Groq daily quota habis — keluar dari semua loop, save apa yang
         # sudah ada. Pipeline (main) tetap save_json + save_csv + exit 0.
@@ -302,12 +315,19 @@ def main() -> None:
     print(f"[*] Processing {len(keywords)} keywords (priority-ordered: "
           f"AZ → Regulatory → Crisis), cap={args.max_per_keyword}/keyword",
           file=sys.stderr)
+
+    # JSON path dihitung lebih dulu supaya bisa dipakai sebagai checkpoint
+    # per-keyword (tahan-timeout). Save final tetap dilakukan di bawah setelah
+    # sort, menimpa checkpoint terakhir dengan versi lengkap + terurut.
+    json_path = os.path.splitext(args.output)[0] + ".json"
+
     articles = fetch_news(
         keywords=keywords,
         hours=args.hours,
         fetch_body=not args.no_fetch_body,
         groq=groq,
         max_per_keyword=args.max_per_keyword,
+        checkpoint_path=json_path,
     )
 
     articles.sort(key=lambda a: (
@@ -315,7 +335,6 @@ def main() -> None:
         -date_parser.parse(a["date"]).timestamp()
     ))
 
-    json_path = os.path.splitext(args.output)[0] + ".json"
     save_json(articles, json_path)
     if not args.json_only:
         save_csv(articles, args.output)

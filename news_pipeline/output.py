@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import csv
 import json
+import os
 import sys
 from datetime import datetime, timezone
 
@@ -31,13 +32,25 @@ def save_csv(articles: list[dict], path: str) -> None:
     print(f"[+] Saved CSV: {len(articles)} rows → {path}", file=sys.stderr)
 
 
-def save_json(articles: list[dict], path: str) -> None:
-    """Output untuk konsumsi web (Next.js dst). Pretty-printed, UTF-8 mentah."""
+def save_json(articles: list[dict], path: str, quiet: bool = False) -> None:
+    """Output untuk konsumsi web (Next.js dst). Pretty-printed, UTF-8 mentah.
+
+    Penulisan ATOMIK: tulis ke file temp lalu os.replace. Kalau proctimeout
+    di-SIGKILL di tengah penulisan (mis. job GitHub Actions kena timeout 25
+    menit saat checkpoint), file final tidak akan korup/terpotong — tetap
+    berisi snapshot lengkap terakhir yang sukses ditulis.
+
+    `quiet=True` menekan log; dipakai untuk checkpoint per-keyword supaya tidak
+    membanjiri output (dipanggil puluhan kali per run).
+    """
     payload = {
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "count": len(articles),
         "articles": [{k: art.get(k, "") for k in OUTPUT_COLUMNS} for art in articles],
     }
-    with open(path, "w", encoding="utf-8") as f:
+    tmp_path = f"{path}.tmp"
+    with open(tmp_path, "w", encoding="utf-8") as f:
         json.dump(payload, f, ensure_ascii=False, indent=2)
-    print(f"[+] Saved JSON: {len(articles)} rows → {path}", file=sys.stderr)
+    os.replace(tmp_path, path)
+    if not quiet:
+        print(f"[+] Saved JSON: {len(articles)} rows → {path}", file=sys.stderr)

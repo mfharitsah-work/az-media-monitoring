@@ -1,0 +1,918 @@
+Run python fetch_news.py \
+[*] Groq enabled: openai/gpt-oss-120b
+[*] Processing 59 keywords (priority-ordered: AZ → Regulatory → Crisis), cap=5/keyword
+[*] Fetching RSS for keyword: AstraZeneca
+    skip non-whitelisted source: https://www.nanovest.io/blog/saham-as/astrazeneca-dekati-akuisisi-rhythm-senilai
+    skip non-whitelisted source: https://id.investing.com/news/company-news/astrazeneca-incar-akuisisi-rhythm-sen
+    skip non-whitelisted source: https://pluang.com/news-feed/astrazeneca-di-ambang-akuisisi-rhythm-pharmaceutica
+    skip non-whitelisted source: https://www.nanovest.io/blog/berita/pil-obesitas-eli-lilly-disetujui-fda-34295/
+    fetching: https://internasional.kontan.co.id/news/astrazeneca-selangkah-lagi-akuisisi-prod...
+    skip thin body (0 chars < 500)
+    fetching: https://internasional.kontan.co.id/news/pengiriman-iphone-dan-ponsel-asing-di-ch...
+    skip thin body (0 chars < 500)
+[*] Fetching RSS for keyword: AstraZeneca Indonesia
+[*] Fetching RSS for keyword: AZ Forest
+    skip non-whitelisted source: https://bsinews.id/juventus-bidik-liam-delap
+    skip non-whitelisted source: https://www.inforiau.co/az-alkmaar-tumbang-0-1-di-kandang-dari-nec-bryan-linssen
+[*] Fetching RSS for keyword: Young Health Programme
+[*] Fetching RSS for keyword: Penyakit Langka AstraZeneca
+[*] Fetching RSS for keyword: BPOM obat
+    fetching: https://health.detik.com/berita-detikhealth/d-8796918/bpom-bongkar-33-obat-herba...
+    → Groq openai/gpt-oss-120b...
+    OK (2.4s) — Regulatory/Policy/Stakeholder & Regulator/Neutral
+    fetching: https://www.cnnindonesia.com/gaya-hidup/20261214080615-255-1438431/bpom-temukan-...
+    → Groq openai/gpt-oss-120b...
+    ! Groq HTTP 400: ***"error":***"message":"Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.","type":"invalid_request_error","code":"json_validate_failed","failed_generation":""***
+
+    ! fallback to rule-based (Indonesian-only)
+    skip non-whitelisted source: https://twaslnews1.twaslnews.com/9497879/
+    skip non-whitelisted source: https://www.siaranindonesia.com/baca/20261214/dalam-sidang-kabinet-di-istana-neg
+    fetching: https://www.cnbcindonesia.com/news/20261213151440-4-793723/bpom-ungkap-33-obat-h...
+    → Groq openai/gpt-oss-120b...
+    ! 429 TPM hit, wait 18.6s & retry (1/5)...
+    ! Groq HTTP 400: ***"error":***"message":"Failed to generate JSON. Please adjust your prompt. See 'failed_generation' for more details.","type":"invalid_request_error","code":"json_validate_failed","failed_generation":"max completion tokens reached before generating a valid document"***
+
+    ! fallback to rule-based (Indonesian-only)
+    skip non-whitelisted source: https://demokratis.co.id/bpom-temukan-produk-herbal-ilegal
+    fetching: https://www.tempo.co/gaya-hidup/dari-virginia-ke-bali-standar-pengawasan-obat-an...
+    skip thin body (0 chars < 500)
+    fetching: https://health.detik.com/berita-detikhealth/d-8796081/diungkap-bpom-33-obat-herb...
+    → Groq openai/gpt-oss-120b...
+    ! 429 TPM hit, wait 19.5s & retry (1/5)...
+    ! 429 TPM hit, wait 0.5s & retry (2/5)...
+    OK (22.5s) — Regulatory/Policy/Stakeholder & Regulator/Neutral
+    skip non-whitelisted source: https://www.acehstandar.com/news/bbpom-aceh-dampingi-17-umkm-pangan-bangkit-pasc
+    skip non-whitelisted source: https://menitindonesia.com/2026/12/13/global-fda-lahir-dari-bali-kepala-bpom-tar
+    skip non-whitelisted source: https://twaslnews1.twaslnews.com/9435490/
+    fetching: https://bali.antaranews.com/berita/421667/koster-minta-usaha-rokok-elektronik-pa...
+    → Groq openai/gpt-oss-120b...
+    ! 429 TPM hit, wait 25.3s & retry (1/5)...
+    OK (28.6s) — Regulatory/Policy/General Health Regulation/Neutral @ Denpasar
+    [cap reached] 5 artikel saved untuk 'BPOM obat', lanjut keyword berikutnya
+[*] Fetching RSS for keyword: BPJS Kesehatan formularium
+[*] Fetching RSS for keyword: Kementerian Kesehatan RI farmasi
+    skip non-whitelisted source: https://www.kemkes.go.id/id/sandbox-kesehatan-2027-dibuka-kemenkes-perkuat-pengu
+    fetching: https://nasional.sindonews.com/newsread/1783059/15/bpom-dorong-kemandirian-farma...
+    → Groq openai/gpt-oss-120b...
+    ! 429 TPM hit, wait 6.7s & retry (1/5)...
+    OK (9.2s) — Regulatory/Policy/Stakeholder & Regulator/Neutral @ Jakarta
+    skip non-whitelisted source: https://www.kompasiana.com/grasiazakkiyaputriganesah6984/6b1f116a34777c24e522fd9
+    skip non-whitelisted source: https://www.kompasiana.com/dasyanuroktavlisawijayada59851/6b1ebc15ed6415166e496f
+[*] Fetching RSS for keyword: Komisi IX DPR kesehatan
+    fetching: https://sumbar.antaranews.com/berita/795559/bpjs-kesehatan-padang-dan-anggota-dp...
+    → Groq openai/gpt-oss-120b...
+    ! 429 TPM hit, wait 23.7s & retry (1/5)...
+    ! 429 TPM hit, wait 1.8s & retry (2/5)...
+    OK (28.5s) — Regulatory/Policy/Stakeholder & Regulator/Neutral @ Pariaman
+    skip non-whitelisted source: https://kedirikota.go.id/p/berita/10114328/kunjungan-komisi-viii-dpr-ri-ke-kedir
+    skip non-whitelisted source: https://www.nu.or.id/nasional/kemenag-dorong-santri-bisa-berobat-dengan-bpjs-kes
+    skip non-whitelisted source: https://rmbanten.com/berita/perijove-terdeteksi-di-malaysia-netty-aher-minta-ind
+    skip non-whitelisted source: https://www.ldii.or.id/komisi-viii-dpr-ri-dan-ldii-tegaskan-judol-ancaman-ketaha
+    skip non-whitelisted source: https://bukamata.co/parlemen/501315946/virus-baru-perijove-mampir-ke-malaysia-dp
+    skip non-whitelisted source: https://lentera.co/post/item/242262/Komisi-V-DPR-RI-Keselamatan-12778-Juta-Orang
+    skip non-whitelisted source: https://sumselpost.co.id/perijove-terdeteksi-di-malaysia-netty-minta-kewaspadaan
+    skip non-whitelisted source: https://www.kompasiana.com/triardhi9327/6b1f5fdac925c4638f62db5b/ldii-ajak-masya
+    skip non-whitelisted source: https://arahjatim.com/ancaman-nyata-bagi-ketahanan-keluarga-komisi-viii-dpr-dan-
+    skip non-whitelisted source: https://metrobanten.co.id/ketua-komisi-ii-dprd-apresiasi-pemkot-tangerang-raih-p
+    skip non-whitelisted source: https://sumateranews.co.id/hut-ke-49-bpjs-ketenagakerjaan-menaker-tekankan-perlu
+    skip non-whitelisted source: https://www.suaradewata.com/index.php/berita/202405219883/memperkuat-koordinasi-
+    fetching: https://muria.inews.id/read/736910/revitalisasi-klinik-masyitoh-muslimat-nu-jepa...
+    → Groq openai/gpt-oss-120b...
+    ! 429 TPM hit, wait 13.9s & retry (1/5)...
+    ! 429 TPM hit, wait 1.8s & retry (2/5)...
+    SKIP (17.9s) — Not Relevant
+    skip non-whitelisted source: https://cyrustimes.com/dpr-minta-kewaspadaan-covid-19-diperkuat-usai-temuan-peri
+    skip non-whitelisted source: https://kediritangguh.co/bandara-dhoho-kediri-jadi-gerbang-haji-2027-komisi-viii
+    skip non-whitelisted source: https://joglojateng.com/2026/12/14/dapat-bantuan-rp1-miliar-dari-bpkh-klinik-kes
+    skip non-whitelisted source: https://beritanasional.com/detail/161564/terdeteksi-di-malaysia-dpr-minta-pemeri
+    skip non-whitelisted source: https://ipol.id/2026/12/indonesia-harus-perkuat-kewaspadaan-covid-19-usai-perijo
+    skip non-whitelisted source: https://beritanasional.com/detail/161631/5-berita-terpopuler-hari-ini-dpr-respon
+    skip non-whitelisted source: https://monitorindonesia.com/hukum/read/2026/12/640297/komisi-viii-dpr-ri-desak-
+    fetching: https://rri.co.id/sibolga/kesehatan/2977040/perawatan-kendaraan-berkala-upaya-me...
+    skip thin body (0 chars < 500)
+    fetching: https://jatim.tribunnews.com/kediri/569379/9000-jemaah-haji-disiapkan-terbang-vi...
+    skip thin body (0 chars < 500)
+    skip non-whitelisted source: https://www.sinata.id/anggota-dpr-minta-pengawasan-covid-19-diperkuat-usai-perij
+    skip non-whitelisted source: https://kabarpolitik.com/gen-z-banyuwangi-curhat-soal-kesehatan-mental-fakhrudin
+    skip non-whitelisted source: https://www.bangsaonline.com/berita/170944/wali-kota-kediri-bahas-penguatan-pesa
+    fetching: https://jogja.viva.co.id/warta/13456-abdul-wachid-kucurkan-rp1-miliar-untuk-revi...
+    → Groq openai/gpt-oss-120b...
+    ! 429 TPM hit, wait 10.8s & retry (1/5)...
+    SKIP (13.3s) — Not Relevant
+    skip non-whitelisted source: https://kediritangguh.co/43-tahun-psht-cabang-kota-kediri-saatnya-kembali-bersat
+    skip non-whitelisted source: https://www.tvbangsa.id/berita/netanyahu-lengser-komisi-i-dpr-harap-eisenkot-sel
+    skip non-whitelisted source: https://kabarpolitik.com/wakil-ketua-komisi-viii-dpr-ri-abdul-wachid-dorong-peng
+    skip non-whitelisted source: https://www.kompasiana.com/eki1608/6b1ef79ced64151c9237e022/menuntut-perawat-tet
+    skip non-whitelisted source: https://kabarpolitik.com/bupati-sumenep-achmad-fauzi-wongsojudo-tegaskan-uhc-har
+    skip non-whitelisted source: https://www.owrite.id/politik/2026/12/13/bukan-cuma-pupuk-kimia-mentan-baru-dimi
+    skip non-whitelisted source: https://www.tvbangsa.id/berita/komisi-iv-dpr-ungkap-prabowo-sudah-punya-pilihan-
+[*] Fetching RSS for keyword: Menkes RI
+    skip non-whitelisted source: https://kemkes.go.id/id/kemenkes-terbitkan-aturan-untuk-cegah-konsumsi-gula-berl
+    skip non-whitelisted source: https://tribratanews.polri.go.id/article/menkes-isu-kesehatan-jiwa-anak-perlu-di
+    fetching: https://health.detik.com/berita-detikhealth/d-8796775/5-rahasia-panjang-umur-ora...
+    → Groq openai/gpt-oss-120b...
+    ! 429 TPM hit, wait 16.7s & retry (1/5)...
+    SKIP (19.4s) — Not Relevant
+[*] Fetching RSS for keyword: Wamenkes RI
+    skip non-whitelisted source: https://www.riauin.com/read-53982-2026-12-13-usai-terima-aspirasi-warga-dasver-l
+    fetching: https://health.detik.com/berita-detikhealth/d-8796870/waspada-varian-covid-19-pe...
+    ! fetch failed: HTTPSConnectionPool(host='health.detik.com', port=443): Read timed out. (read timeout=10)
+    skip thin body (0 chars < 500)
+    skip non-whitelisted source: https://www.riauin.com/read-53981-2026-12-13-plt-bupati-kuansing-h-mukhlisin-bak
+    skip non-whitelisted source: https://www.riauin.com/read-53981-2026-12-13-plt-bupati-kuansing-h-mukhlisin-bak
+    fetching: https://rri.co.id/denpasar/nasional/2971793/kemenkes-raih-penghargaan-terbaik-da...
+    skip thin body (0 chars < 500)
+    skip non-whitelisted source: https://harianbengkuluekspress.bacakoran.co/amp/60626/rsd-sungai-lemau-diminta-u
+    skip non-whitelisted source: https://www.medcom.id/gaya/fitness-health/aNr1r2zK-kemenkes-resmi-buka-sandbox-k
+[*] Fetching RSS for keyword: Budi Gunadi Sadikin
+    fetching: https://www.cnbcindonesia.com/lifestyle/20261213101136-33-793689/segini-iuran-bp...
+    → Groq openai/gpt-oss-120b...
+    ! 429 TPM hit, wait 9.3s & retry (1/5)...
+    OK (11.5s) — Regulatory/Policy/Stakeholder & Regulator/Neutral @ Jakarta
+    skip non-whitelisted source: https://www.sulawesipos.com/news/2026/12/13/pemerintah-siap-dukung-bpjs-kesehata
+    skip non-whitelisted source: https://id.headtopics.com/news/bpjs-kesehatan-iuran-tetap-tanpa-kenaikan-pada-ta
+    skip non-whitelisted source: https://www.kompasiana.com/nailahnurafifah5891/6b1e3649ed641534ff2fafc9/stunting
+[*] Fetching RSS for keyword: Benjamin Paulus Octavianus
+    fetching: https://rri.co.id/sungailiat/kesehatan/2975773/algafry-alat-jangan-hanya-jadi-fa...
+    skip thin body (0 chars < 500)
+    skip non-whitelisted source: https://harianrakyatbengkulu.bacakoran.co/amp/68571/alat-medis-rsd-sungai-lemau-
+[*] Fetching RSS for keyword: Formularium Nasional Fornas
+[*] Fetching RSS for keyword: INA-CBGs
+[*] Fetching RSS for keyword: TKDN farmasi
+[*] Fetching RSS for keyword: e-katalog LKPP obat
+[*] Fetching RSS for keyword: pharmaceutical policy Indonesia
+[*] Fetching RSS for keyword: drug reimbursement Indonesia
+[*] Fetching RSS for keyword: HTA Indonesia
+[*] Fetching RSS for keyword: market access Indonesia pharmaceutical
+[*] Fetching RSS for keyword: kebijakan harga obat
+    skip non-whitelisted source: https://www.bitvonline.com/ekonomi/85221/rupiah-melemah-ke-rp18400-per-dolar-as-
+    skip non-whitelisted source: https://www.kalderanews.com/2026/12/rupiah-ambruk-ke-rp18-400-ekonom-ugm-peringa
+    skip non-whitelisted source: https://www.tvbangsa.id/berita/prabowo-ungkap-strategi-hemat-anggaran-rp-515-tri
+[*] Fetching RSS for keyword: regulasi uji klinis Indonesia
+[*] Fetching RSS for keyword: Ekspor farmasi
+    skip non-whitelisted source: https://www.vietnam.vn/id/ngan-doanh-nghiep-loi-dung-co-che-thu-hoi-thuoc-tu-ngu
+    skip non-whitelisted source: https://www.vietnam.vn/id/bo-y-te-de-xuat-quy-dinh-moi-ve-quan-ly-chat-luong-thu
+    skip non-whitelisted source: https://liputan4.com/pemerintah-perkuat-daya-saing-industri-nasional-untuk-doron
+[*] Fetching RSS for keyword: Harga obat
+    skip non-whitelisted source: https://presidenri.go.id/siaran-pers/di-miami-presiden-prabowo-targetkan-penghem
+    fetching: https://www.cnnindonesia.com/nasional/20261214104816-32-1438506/prabowo-sebut-le...
+    → Groq openai/gpt-oss-120b...
+    OK (2.2s) — Regulatory/Policy/Stakeholder & Regulator/Neutral @ Jakarta
+    skip non-whitelisted source: https://nasional.tvrinews.com/berita/tm99t89-kementan-siapkan-4500-hektare-lahan
+    skip non-whitelisted source: https://twaslnews1.twaslnews.com/9500104/
+    fetching: https://nasional.kompas.com/read/2026/12/14/10574841/prabowo-akan-buat-lembaga-p...
+    skip thin body (0 chars < 500)
+    skip non-whitelisted source: https://www.vietnam.vn/id/traphaco-doanh-thu-tang-truong-lien-tuc-27-tai-san-gui
+    skip non-whitelisted source: https://www.vietnam.vn/id/ap-kpi-tai-benh-vien-la-van-de-nong-nhat-tuan-qua-cua-
+    skip non-whitelisted source: https://www.vietnam.vn/id/doanh-nghiep-thuong-hieu-vang-mo-duong-cho-doanh-nghie
+    skip non-whitelisted source: https://www.vietnam.vn/id/traphaco-dung-phu-gia-thuc-pham-trong-thuoc-cuc-quan-l
+    fetching: https://www.cnbcindonesia.com/news/20261214103702-4-793881/gegara-hujan-pagi-har...
+    → Groq openai/gpt-oss-120b...
+    ! 429 TPM hit, wait 11.2s & retry (1/5)...
+    ! 429 TPM hit, wait 1.5s & retry (2/5)...
+    SKIP (15.6s) — Not Relevant
+    skip non-whitelisted source: https://www.kompasiana.com/muhammadmirza5727/6b1eb026c925c44c1733d236/rupiah-mel
+    skip non-whitelisted source: https://www.bloombergtechnoz.com/detail-news/130525/ekonom-ingatkan-risiko-guyur
+    skip non-whitelisted source: https://www.vietnam.vn/id/minh-bach-gia-thuoc-tang-quyen-loi-nguoi-benh
+    fetching: https://www.tempo.co/ekonomi/pangan-mandiri-lingkungan-lestari-2309841...
+    skip thin body (0 chars < 500)
+    skip non-whitelisted source: https://www.vietnam.vn/id/bo-y-te-noi-gi-ve-chat-luong-thuoc-cua-traphaco-sau-lo
+    skip non-whitelisted source: https://pluang.com/news-feed/prospek-pasar-obat-penurun-berat-badan-lilly-novo-p
+    skip non-whitelisted source: https://jernihnews.com/berita/7565/wapres-ri-amran-sulaiman-saat-jabat-mentan-ja
+    fetching: https://www.cnbcindonesia.com/lifestyle/20261213101136-33-793689/segini-iuran-bp...
+    → Groq openai/gpt-oss-120b...
+    ! 429 TPM hit, wait 1.2s & retry (1/5)...
+    ! 429 TPM hit, wait 1.8s & retry (2/5)...
+    OK (5.3s) — Regulatory/Policy/General Health Regulation/Neutral @ Jakarta
+    skip duplicate canonical article id: 7bac4a9044f5
+    skip non-whitelisted source: https://www.vietnam.vn/id/ngay-cua-pho-dau-chi-co-moi-pho-con-co-sac-mau-ocop-va
+    fetching: https://teknologi.bisnis.com/read/20261214/84/2029313/presiden-prabowo-bidik-pen...
+    skip thin body (0 chars < 500)
+    skip non-whitelisted source: https://centralbatam.co.id/prabowo-lembaga-pengadaan-terpusat
+    fetching: https://rri.co.id/jambi/berita-lain/2977463/kejahatan-korupsi-merusak-lintas-gen...
+    skip thin body (0 chars < 500)
+    skip non-whitelisted source: https://gadget.qoo10.co.id/news/dokter-gigi-jason-mirabile-bantah-kematian-aaron
+    fetching: https://kabarcirebon.pikiran-rakyat.com/ciayumajakuning/pr-29310610623/sisir-tem...
+    skip thin body (0 chars < 500)
+    fetching: https://rri.co.id/purwokerto/regional/2976520/polisi-peredaran-obat-terlarang-di...
+    skip thin body (0 chars < 500)
+    fetching: https://www.metrotvnews.com/read/NleCq6YW-promo-indomaret-hingga-16-desember-202...
+    → Groq openai/gpt-oss-120b...
+    ! 429 TPM hit, wait 20.4s & retry (1/5)...
+    SKIP (22.7s) — Not Relevant
+    skip non-whitelisted source: https://www.kompasiana.com/satrianataakbar7661/6b1ebfd3c925c45cec1c4a53/dari-dap
+    fetching: https://kupang.tribunnews.com/regional-ntt/990248/peternak-ayam-melkior-bertahan...
+    skip thin body (0 chars < 500)
+    skip non-whitelisted source: https://telset.id/news/ai/gemini-bakal-terhubung-ke-apple-health-pantau-data-keb
+    fetching: https://bengkulu.tribunnews.com/rejang-lebong/109690/petani-rejang-lebong-titip-...
+    skip thin body (0 chars < 500)
+    skip non-whitelisted source: https://rmol.id/read/2026/12/14/731748/apbn-2027-capai-rp4-ribu-triliun-menperin
+    skip non-whitelisted source: https://www.ntvnews.id/ekonomi/01130676/harga-emas-antam-awal-pekan-masih-di-baw
+    skip non-whitelisted source: https://gadget.qoo10.co.id/bisnis/harga-pangan-jakarta-naik-cabai-rawit-merah-rp
+    skip non-whitelisted source: https://gadget.qoo10.co.id/bisnis/label-halal-prioritas-belanja-rumah-tangga-sur
+    fetching: https://style.tribunnews.com/life/393691/7-benda-wajib-ada-di-rumah-untuk-hadapi...
+    skip thin body (0 chars < 500)
+    skip non-whitelisted source: https://centralbatam.co.id/survei-lppom-label-halal-rumah-tangga
+    skip non-whitelisted source: https://cwibc.co.id/survei-lppom-label-halal-rumah-tangga
+    skip non-whitelisted source: https://journalarta.com/news/2026/12/14/kurs-rupiah-hari-ini-14-desember-2026/
+    skip non-whitelisted source: https://gadget.qoo10.co.id/kesehatan/bpom-temukan-33-herbal-ilegal-berbahan-kimi
+    skip non-whitelisted source: https://gadget.qoo10.co.id/lifestyle/denny-sumargo-harga-brand-lokal-sejuta-waja
+    fetching: https://jabar.pikiran-rakyat.com/nasional/pr-36510611391/gagal-panen-di-sukadiri...
+    skip thin body (0 chars < 500)
+    skip non-whitelisted source: https://gadget.qoo10.co.id/lifestyle/charity-pita-emas-donasi-rp103-juta-anak-pe
+    fetching: https://jabar.pikiran-rakyat.com/jawa-barat/pr-36510610413/bantuan-perlengkapan-...
+    skip thin body (0 chars < 500)
+    skip non-whitelisted source: https://www.inforiau.co/valuasi-lq45-murah-tetapi-belum-cukup-mendorong-pembalik
+    skip non-whitelisted source: https://www.mediakompeten.co.id/indomaret-tawarkan-harga-spesial-untuk-beragam-p
+    skip non-whitelisted source: https://www.mediakompeten.co.id/tekanan-ekonomi-konsumsi-protein-menengah
+    skip non-whitelisted source: https://radarbanyumas.disway.id/amp/158804/jelang-natal-dan-tahun-baru-tim-keama
+[*] Fetching RSS for keyword: Pengobatan inovatif
+    skip non-whitelisted source: https://www.vietnam.vn/id/cung-hop-tac-dua-thuoc-phat-minh-nhom-p-cab-vao-viet-n
+    skip non-whitelisted source: https://www.vietnam.vn/id/lynh-farma-va-hk-inno-n-hop-tac-dua-giai-phap-dieu-tri
+    skip non-whitelisted source: https://www.vietnam.vn/id/doi-moi-quan-tri-phat-trien-chuyen-mon-nang-cao-chat-l
+    fetching: https://rri.co.id/ende/regional/2978038/manggarai-timur-raih-nominasi-kenaikan-i...
+    skip thin body (0 chars < 500)
+    skip non-whitelisted source: https://harian.fajar.co.id/2026/12/13/gagasan-penanganan-drug-tolerance-tb-mahas
+    skip non-whitelisted source: https://www.simpulindonesia.com/2026/12/lewat-inovasi-posil-siswa-sdn-24.html
+    skip non-whitelisted source: https://harian.fajar.co.id/2026/12/13/gemilang-di-kandang-ui-fk-unm-juara-1-open
+    skip non-whitelisted source: https://www.mediakompeten.co.id/skrining-risiko-kanker-paru
+    skip non-whitelisted source: https://harian.fajar.co.id/2026/12/13/gemilang-di-kandang-ui-fk-unm-juara-1-open
+[*] Fetching RSS for keyword: Pengobatan presisi
+    skip non-whitelisted source: https://www.vietnam.vn/id/gan-300-dai-bieu-du-hoi-nghi-khoa-hoc-quoc-te-ve-y-hoc
+    skip non-whitelisted source: https://www.vietnam.vn/id/dong-y-loay-hoay-tim-cho-dung-trong-he-thong-kham-chua
+    skip non-whitelisted source: https://www.vietnam.vn/id/dang-sau-loi-moi-thu-mot-lan-la-nhung-hiem-hoa-suc-kho
+    skip non-whitelisted source: https://www.vietnam.vn/id/con-toi-nhu-duoc-sinh-ra-lan-thu-hai
+    skip non-whitelisted source: https://www.vietnam.vn/id/mac-ung-thu-co-gai-tu-to-chuc-dam-cuoi-va-dam-tang-cho
+    skip non-whitelisted source: https://www.vietnam.vn/id/tuc-truc-bao-dam-suc-khoe-hon-nua-trieu-khach-tham-qua
+    skip non-whitelisted source: https://babelpos.bacakoran.co/headline/read/29730/indonesia-akan-punya-teknologi
+[*] Fetching RSS for keyword: Akses obat inovatif
+[*] Fetching RSS for keyword: Peraturan Menteri Kesehatan
+    skip non-whitelisted source: https://tangselpos.id/detail/58794/fks-tangsel-raih-predikat-forum-kota-sehat-te
+    skip non-whitelisted source: https://suarausu.or.id/menilik-regulasi-larangan-merokok-di-lingkungan-usu/
+    skip non-whitelisted source: https://twaslnews1.twaslnews.com/9473305/
+    skip non-whitelisted source: https://www.kompasiana.com/salsaalfiah/6b1f69bfed641507b52bd397/di-antara-tatapa
+    skip non-whitelisted source: https://www.sukabumiupdate.com/keuangan/185005/tarif-baru-pelayanan-kesehatan-pu
+    skip non-whitelisted source: https://radarsukabumi.com/kota-sukabumi/khusus-warga-kota-sukabumi-berobat-ke-pu
+    skip non-whitelisted source: https://koranmegapolitan.co.id/read/hak-mendapatkan-fasilitas-kesehatan-yang-mem
+    skip non-whitelisted source: https://www.kompasiana.com/rahmaliahermawan6635/6b1e93d4ed64151ef25ba308/teknolo
+    skip non-whitelisted source: https://www.kompasiana.com/fitri4402/6b1ebbde34777c573f34b212/menjaga-jiwa-carin
+    skip non-whitelisted source: https://www.kompasiana.com/nisa9878/6b1e87d2ed641553d4231a72/keputusan-tetap-di-
+    skip non-whitelisted source: https://www.kompasiana.com/9-2nisrinanazhifah2905/6b1ead5d34777c56c044ffe2/profe
+    skip non-whitelisted source: https://www.kompasiana.com/alikasyam6109/6b1e5f6534777c265a5c2df7/less-sugar-bel
+    skip non-whitelisted source: https://www.kompasiana.com/daniaagnianindya0642/6b1e490934777c67e905dd07/menjaga
+    skip non-whitelisted source: https://www.kompasiana.com/jalikaafarin4734/6b1e4afb34777c7c6770b612/bukan-sekad
+    skip non-whitelisted source: https://www.kompasiana.com/sofieberliana4504/6b1edbd334777c057b085ce2/menjaga-nu
+    skip non-whitelisted source: https://www.kompasiana.com/keynevoleta/6b105385c925c445c26b54c4/aborsi-dalam-per
+[*] Fetching RSS for keyword: regulasi farmasi Indonesia
+[*] Fetching RSS for keyword: kebijakan obat Indonesia
+    skip non-whitelisted source: https://man3bungo.mdrsh.id/news/81810/kemenag-wajibkan-sertifikasi-halal-mulai-o
+[*] Fetching RSS for keyword: kebijakan vaksin Indonesia
+[*] Fetching RSS for keyword: RUU kesehatan Indonesia
+    skip non-whitelisted source: https://malanginspirasi.com/malang-raya/ekonomi-bisnis/34088/jelang-pengesahan-r
+    skip non-whitelisted source: https://www.kompasiana.com/ladydianaputri6359/6b1f503734777c2c1b2f44d2/ruu-peram
+    fetching: https://www.suara.com/news/2026/12/13/143831/akademisi-ui-ungkap-ancaman-spionas...
+    → Groq openai/gpt-oss-120b...
+    SKIP (2.7s) — Not Relevant
+    skip non-whitelisted source: https://kalimantanpost.com/2026/12/kawan-remaja-banua-dan-linkub-indonesia-gelar
+    fetching: https://kumparan.com/rasyidridha351/menimbang-arah-ruu-kecerdasan-buatan-di-indo...
+    → Groq openai/gpt-oss-120b...
+    ! 429 TPM hit, wait 0.7s & retry (1/5)...
+    SKIP (2.6s) — Not Relevant
+[*] Fetching RSS for keyword: Prabowo AND Kesehatan
+    skip non-whitelisted source: https://www.beritanasionalupdate.com/news/details/2249/kebijakan-terukur-preside
+    fetching: https://radarsurabayabisnis.jawapos.com/infrastruktur/2612140001/presiden-prabow...
+    → Groq openai/gpt-oss-120b...
+    ! 429 TPM hit, wait 4.8s & retry (1/5)...
+    OK (7.5s) — Regulatory/Policy/General Health Regulation/Neutral @ Palembang
+    skip blocked video/non-article source: https://www.cnbcindonesia.com/news/20261214093334-8-793840/video-komitmen-apbn-u
+    fetching: https://www.detik.com/sumut/berita/d-8796747/ini-alasan-prabowo-mau-bikin-3-000-...
+    ! fetch failed: HTTPSConnectionPool(host='www.detik.com', port=443): Read timed out. (read timeout=10)
+    skip thin body (0 chars < 500)
+    skip non-whitelisted source: https://sukabumi.indonesiasatu.co.id/wujudkan-perintah-prabowo-layanan-kemanusia
+    skip non-whitelisted source: https://news.harianjogja.com/r-1282452/atasi-kekurangan-dokter-gigi-prabowo-siap
+    skip non-whitelisted source: https://lentera.co/post/item/242257/Kesan-dan-Harapan-Diaspora-Indonesia-dari-Mi
+    skip non-whitelisted source: https://musionline.co.id/4938-baca-berita-wujud-peduli-generasi-sehat,-ratu-tenn
+    skip non-whitelisted source: https://www.limapagi.id/prabowo-perluas-perlinsos-digital
+    fetching: https://www.cnbcindonesia.com/news/20261214073636-4-793804/profesi-ini-dianggap-...
+    → Groq openai/gpt-oss-120b...
+    OK (2.8s) — Regulatory/Policy/Stakeholder & Regulator/Neutral @ Jakarta
+    skip non-whitelisted source: https://jatim.expost.co.id/prof-dr-sutan-nasomal-desak-presiden-prabowo-percepat
+    skip non-whitelisted source: https://sukabumi.indonesiasatu.co.id/momen-berkesan-mahasiswi-indonesia-di-miami
+    skip non-whitelisted source: https://demokratis.co.id/delpedro-tenaga-ahli-utama-bakom
+    fetching: https://www.detik.com/sumut/berita/d-8796015/indonesia-berdzikir-di-medan-ribuan...
+    → Groq openai/gpt-oss-120b...
+    ! 429 TPM hit, wait 14.6s & retry (1/5)...
+    SKIP (16.5s) — Not Relevant
+    fetching: https://www.cnbcindonesia.com/news/20261214093101-4-793838/anggaran-pendidikan-d...
+    → Groq openai/gpt-oss-120b...
+    ! 429 TPM hit, wait 25.3s & retry (1/5)...
+    SKIP (28.0s) — Not Relevant
+    skip non-whitelisted source: https://peradaban.id/prabowo-perluas-bansos-digital
+    skip non-whitelisted source: https://rm.id/baca-berita/internasional/338605/hadiri-g20-di-miami-prabowo-bawa-
+    skip non-whitelisted source: https://www.mediakompeten.co.id/prabowo-klinik-gigi-keliling
+    skip non-whitelisted source: https://faktakalbar.id/berita/prabowo-bantah-anggaran-desa-dipotong-klaim-kirim-
+    skip non-whitelisted source: https://faktakalbar.id/berita/prabowo-bidik-investasi-dan-lapangan-kerja-dalam-k
+    skip non-whitelisted source: https://faktakalbar.id/berita/amran-serahkan-kepada-prabowo-penentuan-pengganti-
+    fetching: https://www.viva.co.id/berita/nasional/1950558-perkuat-ketahanan-kesehatan-nasio...
+    → Groq openai/gpt-oss-120b...
+    ! 429 TPM hit, wait 3.0s & retry (1/5)...
+    ! 429 TPM hit, wait 0.9s & retry (2/5)...
+    OK (6.1s) — Regulatory/Policy/Stakeholder & Regulator/Neutral @ Jakarta
+    skip non-whitelisted source: https://kilasberita.id/prabowo-ke-miami-g20-dibidik-untuk-kerja-sama-dan-kepenti
+    skip non-whitelisted source: https://terkenal.co.id/152865/prabowo-siapkan-3-000-klinik-gigi-keliling/
+    fetching: https://portalpapua.pikiran-rakyat.com/papua/pr-13010610765/bupati-jayapura-yunu...
+    skip thin body (0 chars < 500)
+    skip non-whitelisted source: https://wamanews.id/prabowo-menargetkan-3-000-klinik-gigi-keliling-masuk-desa-pa
+    skip non-whitelisted source: https://www.harapanrakyat.com/2026/12/klinik-gigi-keliling-prabowo-siap-masuk-de
+    ! decode gagal: Failed to fetch data attributes from Google News.
+    skip non-whitelisted source: https://news.google.com/rss/articles/CBMivAFBVV95cUxNSGo2dTA3Tkt6NzlTNkZwQ2s3dkJ
+    skip non-whitelisted source: https://faktakalbar.id/berita/prabowo-selama-81-tahun-merdeka-baru-kali-ini-nela
+    fetching: https://portalpapua.pikiran-rakyat.com/papua/pr-13010610763/bupati-yunus-wonda-d...
+    skip thin body (0 chars < 500)
+    fetching: https://www.jawapos.com/kesehatan/2612140123/warga-antusias-manfaatkan-program-c...
+    → Groq openai/gpt-oss-120b...
+    ! 429 TPM hit, wait 17.8s & retry (1/5)...
+    SKIP (20.2s) — Not Relevant
+    ! decode gagal: Failed to fetch data attributes from Google News.
+    skip non-whitelisted source: https://news.google.com/rss/articles/CBMia0FVX3lxTFA5OFEwOXZsbnhqV2o3cmRhcHV6d25
+    skip non-whitelisted source: https://www.esnbanten.com/berita/0318033993/kades-suka-tipu-rakyat-prabowo-senti
+    skip non-whitelisted source: https://malangtimes.com/baca/3331355273/20261213/181600/prabowo-sebut-desa-bisa-
+    skip non-whitelisted source: https://faktakalbar.id/berita/sri-radjasa-ungkap-pihak-yang-membiayai-demo-mahas
+    skip non-whitelisted source: https://okjakarta.com/2026/12/hak-kesehatan-tak-boleh-sekadar-janji-hanibal-hami
+    skip non-whitelisted source: https://katakini.com/news/3070993/prabowo-targetkan-3-ribu-klinik-gigi-keliling-
+    skip non-whitelisted source: https://publikasionline.id/2026/12/13/prabowo-hadiri-ktt-g20-perkuat-posisi-indo
+    fetching: https://radarkediri.jawapos.com/cover-story/2612140015/lipsus-kedelai-impor-maha...
+    → Groq openai/gpt-oss-120b...
+    ! 429 TPM hit, wait 16.9s & retry (1/5)...
+    ! 429 TPM hit, wait 0.9s & retry (2/5)...
+    SKIP (21.8s) — Not Relevant
+    skip non-whitelisted source: https://tangselpos.id/detail/58779/terharu-bertemu-prabowo-mahasiswi-indonesia-d
+    fetching: https://www.inews.id/playlists/bpom-perkuat-ketahanan-kesehatan-nasional-kurangi...
+    → Groq openai/gpt-oss-120b...
+    ! 429 TPM hit, wait 9.9s & retry (1/5)...
+    OK (12.9s) — Regulatory/Policy/Stakeholder & Regulator/Neutral @ Jakarta
+    fetching: https://radarkediri.jawapos.com/cover-story/2612140013/lipsus-kedelai-impor-maha...
+    → Groq openai/gpt-oss-120b...
+    ! 429 TPM hit, wait 10.0s & retry (1/5)...
+    SKIP (12.3s) — Not Relevant
+    skip non-whitelisted source: https://www.beritasiber.com/dukung-program-ketahanan-pangan-presiden-prabowo-pol
+    skip non-whitelisted source: https://www.tvbangsa.id/berita/wapres-amran-tegaskan-tak-ada-pembagian-tugas-den
+    fetching: https://mediaindonesia.com/nusantara/967023/ratusan-warga-ikuti-festival-ekonomi...
+    → Groq openai/gpt-oss-120b...
+    ! 429 TPM hit, wait 22.5s & retry (1/5)...
+    SKIP (25.6s) — Not Relevant
+    skip non-whitelisted source: https://www.mediakompeten.co.id/forum-demi-indonesia-layanan-kesehatan
+[*] Fetching RSS for keyword: Kesehatan AI
+    fetching: https://www.cnbcindonesia.com/news/20261213232134-4-793770/bawa-inovasi-ai-di-se...
+    → Groq openai/gpt-oss-120b...
+    ! 429 TPM hit, wait 8.8s & retry (1/5)...
+    ! 429 TPM hit, wait 2.4s & retry (2/5)...
+    SKIP (13.1s) — Not Relevant
+    skip non-whitelisted source: https://investortrust.id/business/125508/ai-iot-dan-masa-depan-industri-pangan-i
+    skip non-whitelisted source: https://www.unite.ai/id/human-votes-put-happywan-first-on-six-artificial-analysi
+    skip non-whitelisted source: https://www.kompas.id/artikel/serangan-kian-berbahaya-raksasa-ai-dituntut-bertan
+    skip non-whitelisted source: https://www.kompasiana.com/aliyanurdzania7168/6b1e620ec925c413e54a9517/ai-untuk-
+    skip non-whitelisted source: https://tribratanews.polri.go.id/article/polres-bogor-manfaatkan-ai-untuk-antisi
+    fetching: https://tirto.id/apakah-ai-bisa-gantikan-peran-psikolog-id8e...
+    → Groq openai/gpt-oss-120b...
+    ! 429 TPM hit, wait 18.3s & retry (1/5)...
+    ! Groq HTTP 400: ***"error":***"message":"Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.","type":"invalid_request_error","code":"json_validate_failed","failed_generation":""***
+
+    ! fallback to rule-based (Indonesian-only)
+    fetching: https://www.kompas.com/tren/read/2026/12/14/080000265/lebih-pilih-curhat-ke-ai-d...
+    skip thin body (0 chars < 500)
+    skip non-whitelisted source: https://www.vibizmedia.com/index.php/2026/12/14/kendali-manusia-jadi-kunci-peman
+    skip non-whitelisted source: https://islam.nu.or.id/nasional/tantangan-perlindungan-86-4-juta-anak-indonesia-
+    skip non-whitelisted source: https://www.unite.ai/id/lg-electronics-earns-ul-safety-certification-for-industr
+    skip non-whitelisted source: https://www.kompas.id/artikel/mindfulness-berbasis-internet-untuk-layanan-keseha
+    skip non-whitelisted source: https://www.vietnam.vn/id/ai4sdf-2026-ket-noi-nghien-cuu-ai-voi-phat-trien-ben-v
+    skip non-whitelisted source: https://demokratis.co.id/nubia-watch-live-4-smartband
+    skip non-whitelisted source: https://www.kompasiana.com/aliyanurdzania7168/6b1e620ec925c413e54a9517/ai-untuk-
+    skip non-whitelisted source: https://www.unite.ai/id/faraday-future-plans-auto-business-sale-to-focus-on-phys
+    skip non-whitelisted source: https://www.vietnam.vn/id/du-bao-ai-vuot-xa-nang-luc-con-nguoi-sau-2-nam
+    skip non-whitelisted source: https://www.unite.ai/id/microsoft-reports-azure-storage-recovery-with-manual-wor
+    skip non-whitelisted source: https://www.unite.ai/id/mining-ai-in-2027-real-time-ore-decisions-will-reshape-m
+    skip non-whitelisted source: https://www.kantesti.net/id/kalsium-tinggi-dan-kreatinin-tinggi-bisakah-keduanya
+    skip non-whitelisted source: https://www.vietnam.vn/id/toa-dam-truc-tuyen-bao-mat-khi-su-dung-ai-trong-doi-so
+    skip non-whitelisted source: https://www.unite.ai/id/ai46-signs-mou-to-build-jordans-physical-ai-data-infrast
+    skip non-whitelisted source: https://www.vietnam.vn/id/zalo-ai-summit-2026-dua-ai-tac-nhan-vao-giai-quyet-bai
+    skip non-whitelisted source: https://www.vietnam.vn/id/dong-nai-hon-4-6-trieu-nguoi-da-duoc-kham-suc-khoe-din
+    skip non-whitelisted source: https://www.vietnam.vn/id/trien-lam-quoc-phong-quoc-te-viet-nam-2026-dua-cong-ng
+    skip non-whitelisted source: https://www.vietnam.vn/id/ket-noi-tri-tue-kieu-bao-hien-thuc-hoa-khat-vong-viet-
+    skip non-whitelisted source: https://www.kompasiana.com/yasmine04093/6b1f374ced64154e896d4c71/ketika-teknolog
+    fetching: https://rri.co.id/makassar/kesehatan/2977959/penemuan-kasus-tbc-tinggi-kepatuhan...
+    skip thin body (0 chars < 500)
+    skip non-whitelisted source: https://bisnisbanten.com/kemenkes-apresiasi-prestasi-dan-capaian-kesehatan-bante
+    skip non-whitelisted source: https://www.harapanrakyat.com/2026/12/rsud-pandega-pangandaran-bagikan-enam-tips
+    fetching: https://rri.co.id/purwokerto/kesehatan/2977547/seluruh-puskesmas-di-banyumas-kin...
+    skip thin body (0 chars < 500)
+    fetching: https://rri.co.id/sanggau/berita-lain/2973526/lindungi-kesehatan-mental-pelajar-...
+    skip thin body (0 chars < 500)
+    skip non-whitelisted source: https://www.kompasiana.com/raisyanurfathyah9719/6b1f55fbc925c418e14f4445/beyond-
+    skip non-whitelisted source: https://www.mediakompeten.co.id/kemenkes-sandbox-kesehatan-2027
+    skip non-whitelisted source: https://kupastuntas.co/2026/12/13/tanggamus-usulkan-rsud-baru-di-talang-padang-s
+    fetching: https://kaltimpost.jawapos.com/kesehatan/2612140023/musim-durian-tiba-dokter-ing...
+    → Groq openai/gpt-oss-120b...
+    SKIP (1.9s) — Not Relevant
+    skip non-whitelisted source: https://centralbatam.co.id/perjuangan-ibu-karier-pengasuhan-kesehatan-mental
+    skip non-whitelisted source: https://malang.disway.id/kesehatan-kecantikan/read/28531/sering-terabaikan-ini-7
+    skip non-whitelisted source: https://cyrustimes.com/akamai-perkenalkan-agent-security-untuk-pengawasan-agen-a
+    skip non-whitelisted source: https://www.kompasiana.com/syafasya4309/6b1f3015ed64154334051d17/penyalahgunaan-
+    skip non-whitelisted source: https://rm.id/amp/baca-berita/education/338566/polusi-udara-ancaman-lingkungan-y
+    fetching: https://rri.co.id/talaud/kesehatan/2973586/kurang-aktivitas-fisik-tingkatkan-ris...
+    skip thin body (0 chars < 500)
+    skip non-whitelisted source: https://faktakalbar.id/berita/baleg-dpr-setujui-ruu-sistem-perbukuan-segera-diba
+    skip non-whitelisted source: https://www.tvbangsa.id/berita/prabowo-bakal-bentuk-badan-pengadaan-terpusat-ber
+    skip non-whitelisted source: https://www.suaralandak.co.id/aws-adopsi-ai-bisnis-indonesia
+    fetching: https://rri.co.id/aceh-singkil/berita-lain/2976308/google-rilis-laporan-tren-pen...
+    skip thin body (0 chars < 500)
+    fetching: https://kaltimpost.jawapos.com/kesehatan/2612130047/jangan-sepelekan-kebersihan-...
+    → Groq openai/gpt-oss-120b...
+    ! 429 TPM hit, wait 7.4s & retry (1/5)...
+    SKIP (9.6s) — Not Relevant
+    skip non-whitelisted source: https://www.medcom.id/teknologi/news-teknologi/8ko1AoON-aws-perusahaan-indonesia
+    skip non-whitelisted source: https://www.kompasiana.com/zahirfirman0996/6b1e75d834777c0fec399248/edukasi-peri
+    fetching: https://mediaindonesia.com/humaniora/966975/manfaat-tempe-bagi-kesehatan-dan-kan...
+    → Groq openai/gpt-oss-120b...
+    ! 429 TPM hit, wait 22.1s & retry (1/5)...
+    SKIP (25.1s) — Not Relevant
+    fetching: https://www.jawapos.com/teknologi/2612130149/devfest-2026-surabaya-jadi-event-me...
+    → Groq openai/gpt-oss-120b...
+    ! 429 TPM hit, wait 31.7s & retry (1/5)...
+    SKIP (33.2s) — Not Relevant
+    fetching: https://radarbogor.jawapos.com/pendidikan/2612130023/al-azhar-syifa-budi-cibinon...
+    → Groq openai/gpt-oss-120b...
+    ! 429 TPM hit, wait 4.5s & retry (1/5)...
+    SKIP (6.8s) — Not Relevant
+    skip non-whitelisted source: https://www.mediakompeten.co.id/aws-adopsi-ai-bisnis-indonesia
+[*] Fetching RSS for keyword: Peraturan Kesehatan
+    skip non-whitelisted source: https://portal.sukabumikota.go.id/bappeda-berkoordinasi-dengan-berbagai-instansi
+    skip non-whitelisted source: https://www.theindonesianinstitute.com/menstruasi-dan-keadilan-fiskal-mengintegr
+    skip non-whitelisted source: https://ditjenpkh.pertanian.go.id/berita/kementan-raih-anugerah-parahita-ekapray
+    skip non-whitelisted source: https://www.kompas.id/artikel/ujian-ketahanan-jaminan-sosial-mencapai-cakupan-ke
+    skip non-whitelisted source: https://kilasbali.com/2026/12/13/gubernur-koster-ingatkan-usaha-vape-patuhi-pera
+    skip non-whitelisted source: https://www.teropongindonesianews.com/2026/12/14/ombudsman-lampung-tanggapi-duga
+    skip non-whitelisted source: https://www.vietnam.vn/id/minh-dai-xay-dung-moi-truong-khong-khoi-thuoc
+    skip non-whitelisted source: https://www.vietnam.vn/id/lam-dong-chuan-hoa-quy-mo-giuong-benh-truoc-ngay-1-1-2
+    skip non-whitelisted source: https://www.vietnam.vn/id/bo-y-te-thong-tin-lien-quan-den-vi-pham-ve-thuoc-cua-c
+    skip non-whitelisted source: https://www.vietnam.vn/id/chuyen-bien-trong-xay-dung-quan-he-lao-dong-hai-hoa
+    fetching: https://www.detik.com/hikmah/haji-dan-umrah/d-8796284/arab-saudi-perketat-aturan...
+    → Groq openai/gpt-oss-120b...
+    ! 429 TPM hit, wait 13.4s & retry (1/5)...
+    SKIP (14.8s) — Not Relevant
+    skip non-whitelisted source: https://www.vietnam.vn/id/can-tho-hoan-thien-the-che-nang-cao-hieu-qua-quan-ly-v
+    skip non-whitelisted source: https://www.vietnam.vn/id/mo-hinh-mien-phi-kham-chua-benh-bhyt-toan-dan-tai-thai
+    skip non-whitelisted source: https://www.vietnam.vn/id/bac-ninh-phuong-an-giam-3-100-bien-che-cong-chuc-vien-
+    fetching: https://rri.co.id/madiun/berita-lain/2976839/kai-daop-7-madiun-ingatkan-aturan-b...
+    skip thin body (0 chars < 500)
+    skip non-whitelisted source: https://www.beritabali.com/berita/202207055068/koster-dorong-liquid-vape-herbal-
+    skip non-whitelisted source: https://www.koran-gala.id/news/58718034393/dinkes-kota-sukabumi-tegaskan-rujukan
+    skip non-whitelisted source: https://bali.suaramerdeka.com/bali-nusra/82418034236/wayan-koster-minta-pengusah
+    skip non-whitelisted source: https://malangposcomedia.id/satu-desa-satu-dokter-hingga-sambang-sae-cara-pemkot
+    skip non-whitelisted source: https://balitribune.co.id/content/gubernur-koster-tekankan-kepatuhan-pelaku-usah
+    skip non-whitelisted source: https://www.ajnn.net/news/aceh-institute-minta-banda-aceh-tak-jadikan-pad-alasan
+    skip non-whitelisted source: https://batasmedia99.com/berita/batasmedia99news/diduga-abaikan-perda-kota-malan
+    skip non-whitelisted source: https://nusantaraterkini.co/kemenhaj-lampung-utara-sosialisasikan-aturan-haji-20
+    skip non-whitelisted source: https://www.ayojakarta.com/nasional/03179638/uni-eropa-sepakati-kenaikan-pajak-m
+    skip non-whitelisted source: https://www.tvbangsa.id/berita/china-siapkan-aturan-cegah-manusia-jatuh-cinta-de
+[*] Fetching RSS for keyword: CKG (Cek Kesehatan Gratis)
+    skip blocked video/non-article source: https://bantenprov.go.id/video/cek-kesehatan-gratis-di-puskesmas-curug-kota-sera
+    skip non-whitelisted source: https://lpplrspdttu-tvbiinmaffo.ttukab.go.id/berita-pemerintahan/kunjungan-kerja
+    skip non-whitelisted source: https://berita.depok.go.id/jelang-penilaian-kota-sehat-2027-sekda-depok-minta-ke
+    fetching: https://koran.pikiran-rakyat.com/news/pr-30310610792/deteksi-dini-tb-lewat-progr...
+    skip thin body (0 chars < 500)
+    skip non-whitelisted source: https://buanaindonesia.co.id/jabar/dinkes-pandeglang-gelar-cek-kesehatan-gratis-
+    skip non-whitelisted source: https://twaslnews1.twaslnews.com/9439258/
+    skip non-whitelisted source: https://twaslnews1.twaslnews.com/9432566/
+    fetching: https://kesehatan.liputan6.com/info-sehat/read/8353692/1282-juta-orang-ikut-ckg-...
+    → Groq openai/gpt-oss-120b...
+    ! Groq HTTP 400: ***"error":***"message":"Failed to generate JSON. Please adjust your prompt. See 'failed_generation' for more details.","type":"invalid_request_error","code":"json_validate_failed","failed_generation":"max completion tokens reached before generating a valid document"***
+
+    ! fallback to rule-based (Indonesian-only)
+    skip non-whitelisted source: https://www.beritamerdekaonline.com/dua-tahun-helmi-mian-sektor-kesehatan-bengku
+    skip non-whitelisted source: https://tangerangdaily.id/cek-kesehatan-gratis-upaya-pemkab-tangerang-perluas-ak
+    skip non-whitelisted source: https://beritajateng.tv/cek-kesehatan-gratis-di-jateng-jangkau-22-juta-orang-din
+    fetching: https://mediaindonesia.com/nusantara/967022/cakupan-cek-kesehatan-gratis-jawa-ti...
+    → Groq openai/gpt-oss-120b...
+    ! 429 TPM hit, wait 6.7s & retry (1/5)...
+    OK (10.3s) — Regulatory/Policy/Stakeholder & Regulator/Neutral @ Surabaya
+    fetching: https://rri.co.id/ranai/asta-cita/2973241/kecamatan-pulau-seluan-gelar-cek-keseh...
+    skip thin body (0 chars < 500)
+    skip non-whitelisted source: https://www.suaramerdeka.com/pendidikan/0418035611/cek-kesehatan-gratis-meriahka
+    skip non-whitelisted source: https://centralbatam.co.id/program-ckg-deteksi-penyakit
+    fetching: https://aceh.tribunnews.com/nanggroe/1059150/warga-antusias-ikut-cek-kesehatan-g...
+    skip thin body (0 chars < 500)
+    skip non-whitelisted source: https://fixsnews.co.id/apresiasi-capaian-kesehatan-banten-wamenkes-soroti-ckg-no
+    fetching: https://www.merdeka.com/sehat/read/8353490/ckg-bantu-warga-kenali-risiko-penyaki...
+    → Groq openai/gpt-oss-120b...
+    ! 429 TPM hit, wait 6.5s & retry (1/5)...
+    ! 429 TPM hit, wait 1.1s & retry (2/5)...
+    ! Groq HTTP 400: ***"error":***"message":"Failed to generate JSON. Please adjust your prompt. See 'failed_generation' for more details.","type":"invalid_request_error","code":"json_validate_failed","failed_generation":"max completion tokens reached before generating a valid document"***
+
+    ! fallback to rule-based (Indonesian-only)
+    skip non-whitelisted source: https://www.lampusatu.com/daerah/kadinkes-subang-turun-langsung-monitor-cek-kese
+[*] Fetching RSS for keyword: WHO
+    skip non-whitelisted source: https://www.kompas.id/artikel/acknowledge-those-who-guard
+    skip non-whitelisted source: https://jabarprov.go.id/en/berita/tirtawening-siaga-hadapi-gangguan-air-di-bandu
+    skip non-whitelisted source: https://prohealth.id/negara-negara-berpenghasilan-tinggi-habiskan-300-kali-lipat
+    skip non-whitelisted source: https://www.vietnam.vn/id/cau-hoi-khien-mc-ai-la-trieu-phu-o-anh-tra-loi-sai-ngu
+    skip non-whitelisted source: https://inp.polri.go.id/artikel/malaysian-fugitive-arrested-by-inp-in-north-kali
+    skip non-whitelisted source: https://jakartaglobe.id/news/amran-begins-first-full-day-as-vp-with-visit-to-pos
+    skip non-whitelisted source: https://jabarprov.go.id/en/berita/92-tahun-ponpes-al-quran-cijantung-asda-iii-ci
+    fetching: https://health.detik.com/berita-detikhealth/d-8796775/5-rahasia-panjang-umur-ora...
+    → Groq openai/gpt-oss-120b...
+    ! 429 TPM hit, wait 17.9s & retry (1/5)...
+    SKIP (19.8s) — Not Relevant
+    skip non-whitelisted source: https://www.vietnam.vn/id/dich-ebola-tiep-tuc-dien-bien-phuc-tap-dat-ra-thach-th
+    skip non-whitelisted source: https://inp.polri.go.id/artikel/inp-arrest-malaysian-drug-fugitive-in-north-kali
+    fetching: https://lifestyle.bisnis.com/read/20261214/106/2027435/ancaman-kesehatan-saat-el...
+    skip thin body (0 chars < 500)
+    skip non-whitelisted source: https://www.kompas.id/artikel/en-post-76465
+    skip non-whitelisted source: https://twaslnews1.twaslnews.com/9499262/
+    skip non-whitelisted source: https://jabarprov.go.id/en/berita/tinjau-pasar-lama-cikarang-bupati-asep-surya-a
+    skip non-whitelisted source: https://inp.polri.go.id/artikel/joint-authorities-pushed-on-drug-raid-effort-on-
+    skip non-whitelisted source: https://jabarprov.go.id/en/berita/hari-pertama-formas-v-jawa-barat-kontingen-kab
+    skip non-whitelisted source: https://inp.polri.go.id/artikel/escaped-abductee-novita-aim-evacuated-to-timika-
+    skip non-whitelisted source: https://www.kompas.id/artikel/en-post-76470?open_from=English_Page
+    skip non-whitelisted source: https://jabarprov.go.id/en/berita/bukan-menaikkan-tarif-pbb-pemkab-ciamis-kejar-
+    skip non-whitelisted source: https://indodax.com/academy/en/blackrock-ibit-bitcoin-holdings/
+    skip non-whitelisted source: https://twaslnews1.twaslnews.com/9484722/
+    skip non-whitelisted source: https://twaslnews1.twaslnews.com/9467657/
+    skip non-whitelisted source: https://leisure.harianjogja.com/r-1282400/varian-covid-19-pj21-dipantau-who-ini-
+    fetching: https://www.tribunnews.com/kesehatan/7924489/pekerja-shift-malam-perlu-waspada-w...
+    skip thin body (0 chars < 500)
+    fetching: https://www.tribunnews.com/nasional/7924479/laporan-who-ungkap-beban-berat-biaya...
+    skip thin body (0 chars < 500)
+    skip non-whitelisted source: https://minanews.net/wabah-ebola-di-kongo-capai-13-ribu-kasus-pbb-desak-penghent
+    fetching: https://rri.co.id/sintang/hiburan/2970515/daftar-film-bernuansa-natalcek-sekaran...
+    skip thin body (0 chars < 500)
+    skip non-whitelisted source: https://voi.id/en/news/606072
+    skip non-whitelisted source: https://www.kompasiana.com/jimsaravia8381/6b1e7c0bed641567690b9579/download-fb-v
+    skip non-whitelisted source: https://www.kompasiana.com/bianca64254/6b1ec5e434777c24267ad222/rabies-peran-dok
+    fetching: https://rri.co.id/en/sport/2977062/indonesian-shuttler-alwi-farhan-finishes-as-r...
+    skip thin body (0 chars < 500)
+    skip non-whitelisted source: https://voi.id/en/news/606056
+    fetching: https://rri.co.id/en/international/2977129/explosion-at-serbias-prva-iskra-facto...
+    skip thin body (0 chars < 500)
+    skip non-whitelisted source: https://koran-jakarta.com/2026-12-13/pbb-peringatkan-kian-meluas-wabah-ekola-di-
+    fetching: https://rri.co.id/en/sport/2975939/janice-tjen-optimistic-about-indonesias-la-ol...
+    skip thin body (0 chars < 500)
+    skip non-whitelisted source: https://www.kompasiana.com/zizazulaikha3278/6b1f4140c925c4367c15cdb3/ketika-kema
+    fetching: https://rri.co.id/en/international/2975843/indonesia-repatriates-418-vulnerable-...
+    skip thin body (0 chars < 500)
+    fetching: https://rri.co.id/en/national/2975878/indonesian-police-rescue-14-year-old-kidna...
+    skip thin body (0 chars < 500)
+    skip non-whitelisted source: https://www.kompasiana.com/esinsuciati9151/6b1e7391ed64155a5b0d5072/a-mother-is-
+    skip non-whitelisted source: https://voi.id/en/opini/606112
+    skip non-whitelisted source: https://www.kompasiana.com/aishaazka6421/6b1ea767ed641558fc1e2409/makan-karena-s
+    skip non-whitelisted source: https://voi.id/en/news/606071
+    skip non-whitelisted source: https://www.kompasiana.com/amandafiddaroini6681/6b1f5e3034777c7cf13acce6/apakah-
+    skip non-whitelisted source: https://acehindependent.com/prediksi-hull-city-vs-tottenham-hotspur-ujian-rekor-
+    fetching: https://www.tribunnews.com/lifestyle/7924482/alternatif-media-pemberian-asi-pera...
+    skip thin body (0 chars < 500)
+    skip non-whitelisted source: https://www.kompasiana.com/anggervianti6971/6b1ed97f34777c7bd05d4595/kita-terhub
+    skip non-whitelisted source: https://www.kompasiana.com/grisellyaprilin0876/6b1e9ded97d6dc1b02586432/dari-gen
+    skip non-whitelisted source: https://voi.id/en/news/606063
+    skip non-whitelisted source: https://gadget.qoo10.co.id/kesehatan/5-kebiasaan-jepang-rekor-107-ribu-penduduk-
+    skip non-whitelisted source: https://akurat.co/nasional/914580/perijove-ditemukan-di-malaysia-pemerintah-dimi
+    skip non-whitelisted source: https://voi.id/en/economy/606066
+    ! decode gagal: Failed to fetch data attributes from Google News.
+    skip non-whitelisted source: https://news.google.com/rss/articles/CBMiSkFVX3lxTE02cFNDRUpaOEw5ZzdhTlJvVGlacTl
+    skip non-whitelisted source: https://voi.id/en/news/606074
+    skip non-whitelisted source: https://voi.id/en/economy/606080
+    skip non-whitelisted source: https://voi.id/en/news/606079
+    fetching: https://m.kumparan.com/amp/naifa-hikari/diare-bukan-masalah-sepele-pentingnya-hi...
+    skip thin body (0 chars < 500)
+    skip non-whitelisted source: https://voi.id/en/news/606076
+    skip non-whitelisted source: https://voi.id/en/news/606069
+[*] Fetching RSS for keyword: banjir AND distribusi obat
+[*] Fetching RSS for keyword: banjir AND rantai pasok
+    skip non-whitelisted source: https://tribratanews.polri.go.id/article/polda-metro-jaya-kerahkan-perahu-untuk-
+    skip non-whitelisted source: https://tribratanews.polri.go.id/article/selain-salurkan-bansos-polda-maluku-jug
+    skip non-whitelisted source: https://www.kompas.id/artikel/flood-threat-intensifies-residents-await-infrastru
+    skip non-whitelisted source: https://www.wartakini.co/2026/12/pemkot-bandung-tangani-banjir-pasteur-ini-catat
+    skip non-whitelisted source: https://www.lajur.co/kenal-amran-sulaiman-sejak-kecil-wali-kota-siska-beliau-san
+    skip non-whitelisted source: https://tribratanews.polri.go.id/article/bpbd-kabupaten-bangka-sebutkan-2-wilaya
+    skip non-whitelisted source: https://www.kompas.id/artikel/jazz-kubikel-kompas-dua-empat?open_from=undefined_
+    skip non-whitelisted source: https://tribratanews.polri.go.id/article/polres-nagan-raya-relokasi-internet-sta
+    skip non-whitelisted source: https://www.kaltengpedia.com/hutan-kalteng-terus-ditebang-banjir-mengancam-siapa
+    skip non-whitelisted source: https://www.merahputih.com/post/amp/operasi-pasar-kedelai-bersubsidi-dki-jakarta
+[*] Fetching RSS for keyword: banjir AND farmasi
+[*] Fetching RSS for keyword: gempa bumi AND rumah sakit
+    fetching: https://news.detik.com/internasional/d-8796963/korban-tewas-akibat-gempa-m-5-8-g...
+    → Groq openai/gpt-oss-120b...
+    OK (2.6s) — Crisis & Disruption/Neutral
+    skip non-whitelisted source: https://tribratanews.polri.go.id/article/dvi-polri-kembali-berhasil-identifikasi
+    skip non-whitelisted source: https://tribratanews.polri.go.id/article/kecelakaan-bus-terguling-8-orang-dilari
+    skip non-whitelisted source: https://tribratanews.polri.go.id/article/polresta-bandung-amankan-lokasi-dan-ban
+    skip non-whitelisted source: https://twaslnews1.twaslnews.com/9499003/
+    fetching: https://www.detik.com/sumut/berita/d-8796992/39-orang-tewas-akibat-gempa-m-5-8-d...
+    ! fetch failed: HTTPSConnectionPool(host='www.detik.com', port=443): Read timed out. (read timeout=10)
+    skip thin body (0 chars < 500)
+    skip non-whitelisted source: https://tribratanews.polri.go.id/article/polda-kalsel-siagakan-pengawalan-jenaza
+    skip non-whitelisted source: https://tribratanews.polri.go.id/article/wapres-apresiasi-densus-88-atas-penangk
+    skip non-whitelisted source: https://www.mediakompeten.co.id/gempa-gansu-china-39-tewas
+[*] Fetching RSS for keyword: gempa bumi AND kesehatan
+    skip non-whitelisted source: https://tribratanews.polri.go.id/article/gempa-bumi-bermagnitudo-4-5-guncang-wil
+    ! decode gagal: Failed to fetch data attributes from Google News.
+    skip non-whitelisted source: https://news.google.com/rss/articles/CBMi0wFBVV95cUxQdXBMbXQ4VkdPTDVBYkgwU2NrSzZ
+    skip non-whitelisted source: https://sukabuminow.com/simulasi-tsunami-cisolok-sukabumi/
+    skip non-whitelisted source: https://tribratanews.polri.go.id/article/gempa-bumi-bermagnitudo-35-guncang-bara
+    skip non-whitelisted source: https://tribratanews.polri.go.id/article/tiga-hal-yang-harus-dipertimbangkan-seb
+    skip non-whitelisted source: https://tribratanews.polri.go.id/article/polri-keluarkan-telegram-tentang-pencab
+    skip non-whitelisted source: https://tribratanews.polri.go.id/article/berikut-jadwal-dan-lokasi-layanan-sim-k
+    skip non-whitelisted source: https://tribratanews.polri.go.id/article/presiden-jokowi-optimistis-indonesia-ja
+    skip non-whitelisted source: https://tribratanews.polri.go.id/article/disinformasi-luhut-binsar-pandjaitan-me
+    skip non-whitelisted source: https://tribratanews.polri.go.id/article/kapolda-bali-cek-kesiapan-venue-piala-d
+    skip non-whitelisted source: https://tribratanews.polri.go.id/article/sambangi-warga-di-sinak-satgas-kepolisi
+    skip non-whitelisted source: https://tribratanews.polri.go.id/article/peringati-hari-ham-international-wakapo
+    skip non-whitelisted source: https://tribratanews.polri.go.id/article/ditresnarkoba-polda-sultra-razia-tempat
+    skip non-whitelisted source: https://tribratanews.polri.go.id/article/bhabinkamtibmas-edukasi-masyarakat-cara
+    skip non-whitelisted source: https://tribratanews.polri.go.id/article/polaris-serius-wujudkan-asta-cita-presi
+    skip non-whitelisted source: https://tribratanews.polri.go.id/article/sebanyak-20-ribu-kendaraan-lintasi-jalu
+    skip non-whitelisted source: https://tribratanews.polri.go.id/article/jelang-pilkada-serentak-2020-kapolda-ja
+    skip non-whitelisted source: https://tribratanews.polri.go.id/article/menteri-ppn-kepala-bappenas-kerentanan-
+    skip non-whitelisted source: https://tribratanews.polri.go.id/article/sebanyak-3-675-personel-tni-polri-amank
+    skip non-whitelisted source: https://tribratanews.polri.go.id/article/kapolda-papua-tegaskan-wamena-kembali-a
+    skip non-whitelisted source: https://tribratanews.polri.go.id/article/segudang-dampak-positif-ajang-balap-sep
+    skip non-whitelisted source: https://tribratanews.polri.go.id/article/polri-dan-kominfo-jalin-kerjasama-telus
+    skip non-whitelisted source: https://tribratanews.polri.go.id/article/komisi-iii-dpr-dukung-kapolri-pecat-100
+    skip non-whitelisted source: https://tribratanews.polri.go.id/article/ditlantas-polda-metro-jaya-sediakan-14-
+    skip non-whitelisted source: https://tribratanews.polri.go.id/article/menyapa-warga-dan-menjaga-ketenangan-pa
+    skip non-whitelisted source: https://tribratanews.polri.go.id/article/tindak-lanjuti-informasi-warga-ditresna
+    skip non-whitelisted source: https://tribratanews.polri.go.id/article/polda-sulut-operasi-patuh-klabat-2026-s
+    skip non-whitelisted source: https://tribratanews.polri.go.id/article/jelang-nataru-ini-pesan-kapolda-jatim-k
+    skip non-whitelisted source: https://tribratanews.polri.go.id/article/kapolda-ntb-pecat-15-anggota-yang-terli
+    skip non-whitelisted source: https://tribratanews.polri.go.id/article/kapolri-jenderal-suyudi-tak-segan-pecat
+    skip non-whitelisted source: https://tribratanews.polri.go.id/article/polda-banten-ungkap-klinik-aborsi-ilega
+    skip non-whitelisted source: https://lingkarpena.id/libatkan-600-peserta-kecamatan-cisolok-gelar-simulasi-pen
+    skip non-whitelisted source: https://www.tvbangsa.id/berita/gempa-bermagnitudo-58-guncang-china-14-orang-tewa
+    skip non-whitelisted source: https://koranindopos.com/bpom-ungkap-33-obat-bahan-alam-dan-suplemen-mengandung-
+[*] Fetching RSS for keyword: tsunami Indonesia
+    skip non-whitelisted source: https://www.bmkg.go.id/cuaca/potensi-hujan-sepekan/prakiraan-cuaca-indonesia-sep
+    skip non-whitelisted source: https://afu.id/internasional/gempa-m-58-luluh-lantakkan-permukiman-di-gansu-chin
+    fetching: https://www.cnbcindonesia.com/tech/20261213111719-37-793693/bill-gates-wanti-wan...
+    → Groq openai/gpt-oss-120b...
+    SKIP (1.4s) — Not Relevant
+    skip non-whitelisted source: https://brigadepasopati.com/bmkg-luncurkan-6-inovasi-geofisika-dan-kembangkan-35
+    skip non-whitelisted source: https://www.kbknews.id/manfaat-mangrove-lindungi-pesisir-indonesia/
+    fetching: https://www.cnbcindonesia.com/lifestyle/20261213134322-33-793712/4-juta-warga-ri...
+    → Groq openai/gpt-oss-120b...
+    SKIP (2.7s) — Not Relevant
+    skip non-whitelisted source: https://salingkamedia.com/banjir-longsor-padang-pariaman-472-warga-delapan-kecam
+    skip non-whitelisted source: https://id.headtopics.com/news/korban-tewas-gempa-china-makin-banyak-tembus-39-o
+    skip non-whitelisted source: https://www.volcanodiscovery.com/id/gempa-bumi/info-gempa/23850272/mag3quake-Dec
+    skip non-whitelisted source: https://www.kompasiana.com/dionysus4606/6b1e6d79ed64153c292a8284/benteng-hijau-d
+    skip non-whitelisted source: https://gadget.qoo10.co.id/news/danau-air-asin-laut-merah-teluk-aqaba-rekam-tsun
+    skip non-whitelisted source: https://www.volcanodiscovery.com/id/gempa-bumi/info-gempa/23850346/mag3quake-Dec
+    skip non-whitelisted source: https://id.headtopics.com/news/rina-hasyim-ceritakan-syuting-film-5-cm-revolusi-
+    skip non-whitelisted source: https://gadget.qoo10.co.id/news/motogp-ubah-jadwal-balapan-2027-start-gp-eropa-m
+    skip non-whitelisted source: https://www.volcanodiscovery.com/id/gempa-bumi/info-gempa/23849605/mag2quake-Dec
+    skip non-whitelisted source: https://www.volcanodiscovery.com/earthquakes/bali.html
+[*] Fetching RSS for keyword: erupsi gunung Indonesia
+    fetching: https://kepri.antaranews.com/berita/277403/gunung-semeru-erupsi-4-kali-tinggi-le...
+    → Groq openai/gpt-oss-120b...
+    SKIP (1.9s) — Not Relevant
+    skip non-whitelisted source: https://lingkarpena.id/gunung-semeru-kembali-erupsi-tinggi-kolom-abu-capai-1-300
+    skip non-whitelisted source: https://berita.cilegon.go.id/baca/Pemkot-Cilegon-Konsolidasikan-Kesiapan-Industr
+    fetching: https://www.jpnn.com/news/gunung-semeru-erupsi-4-kali-tinggi-letusan-sampai-1300...
+    → Groq openai/gpt-oss-120b...
+    ! 429 TPM hit, wait 0.9s & retry (1/5)...
+    ! 429 TPM hit, wait 1.1s & retry (2/5)...
+    SKIP (4.8s) — Not Relevant
+    skip blocked video/non-article source: https://bantenprov.go.id/video/terdampak-abu-vulkanuk-anak-krakatau-layanan-kese
+    skip non-whitelisted source: https://t.co/orrsxWKjiU
+    fetching: https://daerah.sindonews.com/read/1782991/174/gunung-semeru-erupsi-malam-ini-sta...
+    → Groq openai/gpt-oss-120b...
+    ! 429 TPM hit, wait 3.4s & retry (1/5)...
+    SKIP (5.6s) — Not Relevant
+    fetching: https://surabaya.kompas.com/read/2026/12/13/185232278/gunung-semeru-alami-erupsi...
+    skip thin body (0 chars < 500)
+    skip non-whitelisted source: https://berita.cilegon.go.id/baca/Pemkot-Cilegon-Perkuat-Mitigasi-Dampak-Erupsi-
+    skip non-whitelisted source: https://www.jurnas.com/news/3071064/pabrik-bahan-peledak-meledak-di-serbia-40-wn
+    skip blocked video/non-article source: https://bantenprov.go.id/video/info-update-penerbangan
+    skip non-whitelisted source: https://nu.or.id/nasional/hadapi-puncak-musim-hujan-gp-ansor-dorong-kader-perkua
+    fetching: https://www.kompas.tv/internasional/707614/kemlu-konfirmasi-40-wni-terdampak-led...
+    → Groq openai/gpt-oss-120b...
+    ! 429 TPM hit, wait 4.5s & retry (1/5)...
+    OK (7.1s) — Regulatory/Policy/Stakeholder & Regulator/Neutral
+    skip non-whitelisted source: https://bataviapos.id/ella-devianti-effendi/helikopter-bell-412ep-tni-ad-jatuh-d
+    skip blocked video/non-article source: https://bantenprov.go.id/video/aktivitas-gunung-anak-krakatau-menurun-warga-dimi
+    fetching: https://www.kompas.com/tren/read/2026/12/13/170000765/puncak-hujan-meteor-gemini...
+    skip thin body (0 chars < 500)
+    fetching: https://www.antaranews.com/foto/5918571/dampak-ledakan-pabrik-prva-iskra-di-serb...
+    → Groq openai/gpt-oss-120b...
+    ! 429 TPM hit, wait 4.8s & retry (1/5)...
+    SKIP (6.5s) — Not Relevant
+    ! decode gagal: Failed to fetch data attributes from Google News.
+    skip non-whitelisted source: https://news.google.com/rss/articles/CBMizgFBVV95cUxOM0tkYnQ1T0tQbWxMU1dWOFA4Rkp
+    fetching: https://rri.co.id/regional/2978002/waspada-gunung-semeru-erupsi-empat-kali-ini-p...
+    skip thin body (0 chars < 500)
+    skip non-whitelisted source: https://id.headtopics.com/news/gunung-semeru-erupsi-empat-kali-dengan-tinggi-let
+    skip non-whitelisted source: https://id.headtopics.com/news/gunung-semeru-erupsi-empat-kali-kolom-abu-capai-1
+    skip non-whitelisted source: https://id.headtopics.com/news/gunung-semeru-erupsi-empat-kali-kolom-abu-capai-1
+    fetching: https://www.tvonenews.com/berita/483583-gunung-semeru-erupsi-4-kali-kolom-abu-te...
+    → Groq openai/gpt-oss-120b...
+    ! 429 TPM hit, wait 3.1s & retry (1/5)...
+    SKIP (5.4s) — Not Relevant
+    fetching: https://jabar.antaranews.com/berita/724839/gunung-karangetang-erupsi-kembali-kol...
+    → Groq openai/gpt-oss-120b...
+    ! 429 TPM hit, wait 4.5s & retry (1/5)...
+    SKIP (7.0s) — Not Relevant
+    skip non-whitelisted source: https://www.pantau.com/nasional/385354/gunung-karangetang-kembali-erupsi-kolom-a
+    fetching: https://radarjogja.jawapos.com/kulonprogo/2612130041/kejurnas-wushu-piala-presid...
+    → Groq openai/gpt-oss-120b...
+    ! 429 TPM hit, wait 5.3s & retry (1/5)...
+    ! 429 TPM hit, wait 0.6s & retry (2/5)...
+    SKIP (8.1s) — Not Relevant
+    skip non-whitelisted source: https://jakarta.suaramerdeka.com/nasional/13418034975/heli-tni-ad-jatuh-di-ciwid
+    skip non-whitelisted source: https://www.volcanodiscovery.com/id/semeru/berita/446008/peringatan-abu-vulkanik
+    skip non-whitelisted source: https://beritaprioritas.com/indonesia-menganut-kewarganegaraan-ganda-bersifat-te
+    skip non-whitelisted source: https://beritaprioritas.com/indonesia-kantongi-komitmen-investasi-sebesar-300-mi
+    skip non-whitelisted source: https://www.volcanodiscovery.com/id/suwanosejima/news/445555/pembaruan-aktivitas
+    skip non-whitelisted source: https://cwibc.co.id/banjir-grand-daru-city-tangerang
+    skip non-whitelisted source: https://id.headtopics.com/news/disiplin-legislator-dki-jadi-tolok-ukur-kinerja-d
+    skip non-whitelisted source: https://id.headtopics.com/news/liga-dunia-islam-kutuk-serangan-israel-desak-perl
+    skip non-whitelisted source: https://www.kompasiana.com/darlissutan/6b1e9ab834777c290c611d62/kaleidoskop-2026
+    fetching: https://www.tribunnews.com/seleb/7924368/menyambut-2027-di-rumah-saja-manohara-b...
+    skip thin body (0 chars < 500)
+[*] Fetching RSS for keyword: cuaca ekstrem Indonesia
+    skip non-whitelisted source: https://rm.id/amp/baca-berita/nasional/338655/15-wilayah-diguyur-hujan-lebat-ban
+    fetching: https://bali.bisnis.com/read/20261213/537/2029178/ada-potensi-cuaca-ekstrem-di-b...
+    skip thin body (0 chars < 500)
+    fetching: https://www.detik.com/bali/berita/d-8796674/el-nino-masih-kuat-diprediksi-bertah...
+    ! fetch failed: HTTPSConnectionPool(host='www.detik.com', port=443): Read timed out. (read timeout=10)
+    skip thin body (0 chars < 500)
+    skip non-whitelisted source: https://afu.id/nasional/sepekan-ke-depan-indonesia-dikepung-hujan-petir-dan-angi
+    skip non-whitelisted source: https://suryaindonesia.net/2026/12/13/pohon-tumbang-timpa-teras-rumah-warga-tak-
+    ! decode gagal: Failed to fetch data attributes from Google News.
+    skip non-whitelisted source: https://news.google.com/rss/articles/CBMizgFBVV95cUxNM05LRGF1QTZKYktfazVDTXoyWHU
+    skip non-whitelisted source: https://www.seputarsumut.com/berita/bmkg-peringatkan-potensi-cuaca-ekstrem-di-16
+    skip non-whitelisted source: https://tv.sinpo.id/detail/andi-amran-sulaiman-dilantik-sebagai-wakil-presiden-r
+    skip non-whitelisted source: https://www.limapagi.id/cuaca-ekstrem-bali-hujan-petir-diy
+    skip non-whitelisted source: https://www.tvrisumbar.co.id/berita/detil/9876/antisipasi-cuaca-ekstrem-jelang-n
+    skip non-whitelisted source: https://tabloidsinartani.com/detail/indeks/tekno-lingkungan/28550-Kementan-Siapk
+    skip blocked video/non-article source: https://www.cnnindonesia.com/tv/20261214094640-400-1438462/video-banjir-rendam-t
+    skip non-whitelisted source: https://www.harianjatim.com/2026/12/13/dpn-pengusaha-tani-indonesia-hkti-sambut-
+    skip non-whitelisted source: https://times.co.id/nostalgia-masa-lalu-sby-nikmati-kuliner-klangenan-sate-gule-
+    fetching: https://www.cnnindonesia.com/nasional/20261213204244-20-1438370/atap-kafe-di-pan...
+    → Groq openai/gpt-oss-120b...
+    SKIP (1.8s) — Not Relevant
+    skip non-whitelisted source: https://timesindonesia.co.id/peristiwa-daerah/622286/antisipasi-cuaca-ekstrem-pe
+    fetching: https://mediaindonesia.com/humaniora/967166/prakiraan-cuaca-bmkg-hari-ini---pote...
+    → Groq openai/gpt-oss-120b...
+    SKIP (1.9s) — Not Relevant
+    fetching: https://www.tribunnews.com/regional/7924099/peringatan-dini-cuaca-ekstrem-di-ind...
+    skip thin body (0 chars < 500)
+    fetching: https://rri.co.id/nasional/2977759/bmkg-minta-masyarakat-waspada-hujan-petir-hin...
+    skip thin body (0 chars < 500)
+    fetching: https://mediaindonesia.com/humaniora/967075/prakiraan-cuaca-senin-14-desember-20...
+    → Groq openai/gpt-oss-120b...
+    ! 429 TPM hit, wait 5.4s & retry (1/5)...
+    SKIP (8.4s) — Not Relevant
+    skip non-whitelisted source: https://akurat.co/nasional/914692/cuaca-hari-ini-hujan-lebat-disertai-petir-di-s
+    skip non-whitelisted source: https://id.headtopics.com/news/peringatan-dini-bmkg-cuaca-ekstrem-di-8-wilayah-r
+    skip non-whitelisted source: https://www.valoranews.com/berita/51295/jelang-nataru-kai-sumbar-perketat-pengaw
+    skip non-whitelisted source: https://tangselpos.id/detail/58811/15-wilayah-berstatus-siaga-hujan-lebat-banten
+    skip non-whitelisted source: https://www.harianbatakpos.com/bmkg-peringatkan-hujan-lebat-petir-14-desember-20
+    fetching: https://banten.pikiran-rakyat.com/nasional/pr-32710609805/waspada-cuaca-ekstrem-...
+    skip thin body (0 chars < 500)
+    fetching: https://trends.tribunnews.com/news/128545/cuaca-ekstrem-senin-14-desember-2026-c...
+    skip thin body (0 chars < 500)
+    skip non-whitelisted source: https://bandungoke.com/2026/12/14/antisipasi-cuaca-ekstrem-kai-sumbar-perketat-p
+    fetching: https://www.tribunnews.com/regional/7924415/peringatan-dini-hujan-di-indonesia-s...
+    skip thin body (0 chars < 500)
+    skip non-whitelisted source: https://beritajejaring.co.id/cuaca-ekstrem-bali-13-desember-2026
+    skip non-whitelisted source: https://bsinews.id/bmkg-cuaca-ekstrem-bali-desember
+    skip non-whitelisted source: https://newestindonesia.co.id/berita/nasional/siap-siap-payung-ini-prakiraan-cua
+    skip non-whitelisted source: https://id.headtopics.com/news/prakirakan-cuaca-besok-senin-14-desember-bmkg-huj
+    skip non-whitelisted source: https://inilahjateng.com/bmkg-peringatkan-hujan-ekstrem-12-18-desember-2026-jawa
+    skip non-whitelisted source: https://www.mediakompeten.co.id/bmkg-peringatkan-hujan-lebat-di-sejumlah-wilayah
+    fetching: https://www.kompas.tv/info-publik/707597/peringatan-dini-cuaca-bmkg-senin-14-des...
+    → Groq openai/gpt-oss-120b...
+    SKIP (2.4s) — Not Relevant
+    skip non-whitelisted source: https://beritajatim.com/cuaca-ekstrem-bpbd-kabupaten-mojokerto-imbau-pendaki-leb
+    skip non-whitelisted source: https://www.jurnas.com/news/3071026/bmkg-peringatkan-potensi-hujan-petir-di-11-k
+    skip non-whitelisted source: https://peradaban.id/bmkg-prediksi-hujan-petir-indonesia
+    fetching: https://www.jpnn.com/news/waspada-sejumlah-kota-besar-berpotensi-diguyur-hujan-l...
+    → Groq openai/gpt-oss-120b...
+    SKIP (2.4s) — Not Relevant
+    skip non-whitelisted source: https://www.netralnews.com/nncperistiwa/bmkg-peringatkan-hujan-lebat-dan-petir-d
+    fetching: https://mediaindonesia.com/nusantara/967152/prakiraan-cuaca-jawa-tengah-14-desem...
+    → Groq openai/gpt-oss-120b...
+    ! 429 TPM hit, wait 10.7s & retry (1/5)...
+    OK (13.7s) — Crisis & Disruption/Neutral @ Semarang
+    fetching: https://mediaindonesia.com/nusantara/967186/prakiraan-cuaca-riau-hari-ini-bmkg--...
+    → Groq openai/gpt-oss-120b...
+    ! 429 TPM hit, wait 13.2s & retry (1/5)...
+    SKIP (16.2s) — Not Relevant
+    skip non-whitelisted source: https://centralbatam.co.id/cuaca-bali-diy-13-desember
+    fetching: https://manado.tribunnews.com/news/1904070/peringatan-dini-hari-ini-senin-14-des...
+    skip thin body (0 chars < 500)
+    skip non-whitelisted source: https://timesindonesia.co.id/peristiwa-daerah/622226/dalam-dua-hari-pohon-tumpan
+    skip non-whitelisted source: https://cyrustimes.com/peringatan-bmkg-hujan-lebat-disertai-petir-di-nusa-tengga
+    skip non-whitelisted source: https://www.suarapakta.com/2026/12/cuaca-ekstrem-dan-ancaman-kejahatan.html
+    skip non-whitelisted source: https://cyrustimes.com/peringatan-bmkg-hujan-lebat-disertai-petir-di-papua-tenga
+    fetching: https://www.merdeka.com/peristiwa/read/8353708/bmkg-peringatkan-hujan-lebat-dan-...
+    → Groq openai/gpt-oss-120b...
+    ! 429 TPM hit, wait 1.9s & retry (1/5)...
+    SKIP (3.9s) — Not Relevant
+    skip non-whitelisted source: https://cyrustimes.com/peringatan-bmkg-hujan-lebat-disertai-petir-di-sulawesi-se
+    skip non-whitelisted source: https://id.headtopics.com/news/potensi-cuaca-ekstrem-di-bali-13-17-desember-2026
+    skip non-whitelisted source: https://cyrustimes.com/peringatan-bmkg-hujan-lebat-disertai-petir-di-kalimantan-
+    skip non-whitelisted source: https://cyrustimes.com/peringatan-bmkg-hujan-lebat-disertai-petir-di-kalimantan-
+    skip non-whitelisted source: https://bsinews.id/bmkg-hujan-jateng-13-desember-2026
+    skip non-whitelisted source: https://www.sukabumiupdate.com/film/185002/sinopsis-film-12-mile-guiding-the-arc
+[*] Fetching RSS for keyword: hujan ekstrem Indonesia
+    skip non-whitelisted source: https://tabloidsinartani.com/detail/indeks/tekno-lingkungan/28549-Hadapi-Cuaca-T
+    skip non-whitelisted source: https://kabarindoraya.com/waspadai-tiga-hari-ke-depan-pulau-bali-diguyur-hujan
+    fetching: https://www.detik.com/jatim/berita/d-8795942/omc-kembali-digelar-di-jatim-tekan-...
+    → Groq openai/gpt-oss-120b...
+    SKIP (2.2s) — Not Relevant
+    fetching: https://news.detik.com/berita/d-8796327/waspada-bmkg-prediksi-hujan-petir-landa-...
+    ! fetch failed: HTTPSConnectionPool(host='news.detik.com', port=443): Read timed out. (read timeout=10)
+    skip thin body (0 chars < 500)
+    ! decode gagal: Failed to fetch data attributes from Google News.
+    skip non-whitelisted source: https://news.google.com/rss/articles/CBMikwFBVV95cUxQSnltMWFIbk9UTHhaVHBnRU1yRDV
+    fetching: https://www.idntimes.com/news/indonesia/4-provinsi-status-awas-cuaca-ekstrem-ini...
+    → Groq openai/gpt-oss-120b...
+    ! 429 TPM hit, wait 16.2s & retry (1/5)...
+    SKIP (18.2s) — Not Relevant
+    skip non-whitelisted source: https://beritaprioritas.com/waspadalah-jakarta-berpotensi-banjir-akibat-hujan-de
+    skip non-whitelisted source: https://gadget.qoo10.co.id/news/bmkg-hujan-lebat-37-wilayah-senin-14-desember-20
+    skip non-whitelisted source: https://www.merahputih.com/post/read/banjir-jakarta-13-desember-2026-petogogan-j
+    skip non-whitelisted source: https://www.inilah.com/kenapa-hujan-makin-lebat-pertengahan-desember-penjelasan-
+    skip non-whitelisted source: https://www.mediakompeten.co.id/bpbd-sumsel-siaga-bencana
+    skip non-whitelisted source: https://bsinews.id/cuaca-kabupaten-malang-13-desember-2026
+    skip non-whitelisted source: https://dataloka.id/ekonomi/19653/transaksi-qris-antarnegara-oktober-2026/
+    skip non-whitelisted source: https://cyrustimes.com/peringatan-bmkg-hujan-lebat-disertai-petir-di-gorontalo-1
+    skip non-whitelisted source: https://www.owrite.id/cari-tahu/2026/12/14/bmkg-prediksi-puncak-musim-hujan-hing
+    skip non-whitelisted source: https://sumsel.akurat.co/sumsel/914623/bmkg-prediksi-hujan-petir-merata-di-sumse
+    skip non-whitelisted source: https://cyrustimes.com/peringatan-bmkg-hujan-lebat-disertai-petir-di-maluku-utar
+    skip non-whitelisted source: https://www.semangatnews.com/hujan-lebat-dan-angin-kencang-mengintai-hingga-peka
+    skip non-whitelisted source: https://sulsel.fajar.co.id/2026/12/14/bmkg-prediksi-makassar-hujan-ringan-hari-i
+    skip non-whitelisted source: https://dataloka.id/humaniora/20424/bps-jumlah-tamu-indonesia-pada-hotel-non-bin
+    fetching: https://mediaindonesia.com/megapolitan/967078/polda-metro-jaya-kerahkan-perahu-b...
+    → Groq openai/gpt-oss-120b...
+    OK (1.7s) — Crisis & Disruption/Neutral @ Jakarta
+    skip non-whitelisted source: https://newestindonesia.co.id/berita/nasional/bmkg-ingatkan-potensi-hujan-petir-
+[*] Fetching RSS for keyword: bencana alam AND kesehatan
+    skip non-whitelisted source: https://berita.cilegon.go.id/baca/Hadapi-Potensi-Bencana-Hidrometeorologi,-Polre
+    skip non-whitelisted source: https://www.vietnam.vn/id/tiep-suc-nguoi-dan-vung-bien-an-cu
+    skip non-whitelisted source: https://www.kompasiana.com/nurainijannah8707/6b1f531ded641567657c2003/demo-karhu
+    skip non-whitelisted source: https://majalahfakta.id/sosialisasi-pencegahan-tbc-desa-kenongorejo/
+    skip non-whitelisted source: https://klikfakta.com/2026/12/revitalisasi-klinik-masyitoh-muslimat-nu-jepara-di
+    fetching: https://rri.co.id/singaraja/kesehatan/2973030/tenaga-sukarela-pmi-buleleng-andal...
+    skip thin body (0 chars < 500)
+    fetching: https://mediaindonesia.com/internasional/967176/afghanistan-kehabisan-dokter-per...
+    → Groq openai/gpt-oss-120b...
+    SKIP (2.0s) — Not Relevant
+    skip non-whitelisted source: https://www.mediakompeten.co.id/bpbd-oku-status-siaga-bencana
+    skip non-whitelisted source: https://haksuara.co.id/wujudkan-perintah-prabowo-layanan-kemanusiaan-dpp-partai-
+    fetching: https://kumparan.com/kumparanwoman/potret-masalah-menstruasi-35-94-persen-remaja...
+    → Groq openai/gpt-oss-120b...
+    OK (2.5s) — Regulatory/Policy/Pharma Policy/Neutral @ Jakarta
+    skip non-whitelisted source: https://bco.co.id/bos-federal-ajak-puluhan-wartawan-intip-produksi-oli-di-pabrik
+    skip non-whitelisted source: https://www.metrokini.com/sigi/delapan-warga-sialang-lima-puluh-kota-tersambar-p
+    skip non-whitelisted source: https://www.beritasiber.com/patroli-antisipasi-bencana-polsek-kembangbahu-imbau-
+    skip non-whitelisted source: https://www.kompasiana.com/balqiswafensaa5291/6b1e981134777c09dc5c4182/banjir-di
+    skip non-whitelisted source: https://www.beritasiber.com/antisipasi-bencana-musim-hujan-polsek-tikung-patroli
+    ! decode gagal: Failed to fetch data attributes from Google News.
+    skip non-whitelisted source: https://news.google.com/rss/articles/CBMi0gFBVV95cUxNY3NpSmd1emtSZThmQ3k4bWNqa3Z
+    skip non-whitelisted source: https://www.kompasiana.com/dwianugrah9154/6b1e86aac925c45b546cd5da/menjaga-hutan
+    skip non-whitelisted source: https://www.kompasiana.com/rifdatsabita337/6b1e759934777c29257cb9f6/mengenal-doo
+    ! decode gagal: Failed to fetch data attributes from Google News.
+    skip non-whitelisted source: https://news.google.com/rss/articles/CBMi4AFBVV95cUxPd3pXQWFFRmV3NWpEbHJXS3hfTGp
+[*] Fetching RSS for keyword: bencana nasional Indonesia
+    skip non-whitelisted source: https://www.bbc.com/indonesia/articles/cmvg2lpn0012o
+    ! decode gagal: Failed to fetch data attributes from Google News.
+    skip non-whitelisted source: https://news.google.com/rss/articles/CBMi3gFBVV95cUxORDRTSUd2U2hnREdCTEdPaVJlcjd
+    skip non-whitelisted source: https://goodnews.co.id/bencana-besar-mengapa-status-masih-diperdebatkan/
+    skip non-whitelisted source: https://www.vibizmedia.com/index.php/2026/12/14/ekonomi-indonesia-tetap-solid-in
+    skip non-whitelisted source: https://tv.sinpo.id/detail/amran-sulaiman-dinilai-cocok-jadi-wapres-mobil-pemada
+    skip non-whitelisted source: https://koranindopos.com/puncak-musim-hujan-bnpb-ingatkan-ancaman-bencana-hidrom
+    skip non-whitelisted source: https://aktual.com/banjir-dan-longsor-terjang-sumbar-hingga-ntb-puting-beliung-r
+    skip non-whitelisted source: https://www.radarbangsa.com/news/64322/presiden-prabowo-tekankan-kewaspadaan-nas
+    skip non-whitelisted source: https://www.merahputih.com/post/amp/indonesia-bersama-sejumlah-negara-muslim-kut
+    skip non-whitelisted source: https://binews.id/berita/27671/perkembangan-situasi-dan-penanganan-bencana-di-ta
+    skip non-whitelisted source: https://sulbarprov.go.id/post/bnpb-ri-dorong-pemulihan-pascabencana-berbasis-sai
+    skip non-whitelisted source: https://www.dialeksis.com/hankam/presiden-beri-peringatan-keras-indonesia-tak-bo
+    fetching: https://www.cnnindonesia.com/nasional/20261213173044-20-1438344/jurnalis-cnn-ind...
+    → Groq openai/gpt-oss-120b...
+    SKIP (3.1s) — Not Relevant
+    fetching: https://nasional.kontan.co.id/news/bnpb-laporkan-banjir-hingga-angin-kencang-ter...
+    skip thin body (0 chars < 500)
+    skip non-whitelisted source: https://afu.id/nasional/banjir-longsor-dan-puting-beliung-hantam-tiga-provinsi-r
+    skip non-whitelisted source: https://lingkartv.com/prabowo-suarakan-kepentingan-indonesia-di-ktt/
+    fetching: https://kepri.antaranews.com/berita/277379/indonesia-dan-7-negara-kutuk-serangan...
+    → Groq openai/gpt-oss-120b...
+    SKIP (2.5s) — Not Relevant
+    skip non-whitelisted source: https://www.bbc.com/indonesia/articles/cmy5xn1l1g60o
+    skip non-whitelisted source: https://lingkartv.com/rembuk-sarinah-nasional-2026-desak-pembaruan-hukum-peradil
+    skip non-whitelisted source: https://www.bbc.com/indonesia/articles/c6kgd9yyvek7o
+    skip non-whitelisted source: https://lingkartv.com/deklarasi-migran-aman-5-komitmen-kp2mi-lindungi-pekerja-mi
+    skip non-whitelisted source: https://rakyatpembaruan.com/unsri-pamerkan-15-riset-unggulan-di-indonesia-innova
+    fetching: https://www.cnnindonesia.com/internasional/20261213122715-106-1438257/prabowo-ti...
+    → Groq openai/gpt-oss-120b...
+    SKIP (1.8s) — Not Relevant
+Error: The operation was canceled.
