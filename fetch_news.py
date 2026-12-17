@@ -61,6 +61,50 @@ from news_pipeline.url_utils import (
 # Re-export imports above for older ad-hoc scripts. New code should import from
 # news_pipeline.* directly.
 
+# Leksikon relevansi untuk PRE-FILTER sebelum panggil Groq. Keyword RSS kadang
+# broad (mis. "Prabowo AND Kesehatan", "AZ Forest", "WHO") sehingga Google News
+# mengembalikan banyak artikel off-topic (olahraga, hiburan, politik murni,
+# finansial). Sebelumnya tiap artikel seperti itu tetap menghabiskan SATU call
+# Groq penuh (baca body + generate output dual-language) hanya untuk dibuang
+# sebagai "Not Relevant" → boros kuota harian (TPD 200k token/hari).
+#
+# Sengaja GENEROUS (substring, dicek atas headline+snippet+body) supaya recall
+# tinggi: artikel yang benar-benar relevan hampir selalu memuat minimal satu
+# istilah ini. Yang ter-drop hanyalah yang NOL istilah relevan = hampir pasti
+# off-topic. Daftar ini gampang di-tune kalau ada false-negative.
+RELEVANCE_TERMS: tuple[str, ...] = (
+    # AstraZeneca & produk
+    "astrazeneca", "vaxzevria", "imfinzi", "tagrisso", "forxiga", "farxiga",
+    "enhertu", "lynparza", "soliris", "ultomiris", "young health",
+    # Farmasi / obat / kesehatan
+    "obat", "farmasi", "farmasa", "vaksin", "vaccine", "imunisasi", "apotek",
+    "suplemen", "kesehatan", "health", "penyakit", "kanker", "cancer",
+    "diabetes", "jantung", "paru", "pernapasan", "stroke", "terapi",
+    "pengobatan", "uji klinis", "klinis", "rumah sakit", "puskesmas", "klinik",
+    "dokter", "pasien", "medis", "medical", "nakes", "tenaga kesehatan",
+    # Regulator / kebijakan
+    "bpom", "kemenkes", "kementerian kesehatan", "menkes", "wamenkes", "bpjs",
+    "jkn", "komisi ix", "lkpp", "e-katalog", "e-catalogue", "formularium",
+    "fornas", "permenkes", "uu kesehatan", "ruu kesehatan", "izin edar",
+    "ina-cbg", "jaminan kesehatan", "halal", "regulasi obat", "kebijakan obat",
+    # Krisis yang relevan untuk monitoring (bukan cuaca rutin)
+    "wabah", "pandemi", "epidemi", "outbreak", "world health", "gempa",
+    "tsunami", "banjir", "longsor", "erupsi", "bencana", "evakuasi korban",
+)
+
+
+def is_topically_relevant(text: str) -> bool:
+    """True kalau `text` memuat minimal satu istilah di RELEVANCE_TERMS.
+
+    Dipakai sebagai gerbang murah sebelum call Groq. Case-insensitive substring
+    match: false-positive (artikel off-topic lolos) tidak masalah — Groq tetap
+    jadi penentu akhir; yang penting TIDAK ada false-negative (artikel relevan
+    ter-drop), makanya leksikonnya luas.
+    """
+    low = text.lower()
+    return any(term in low for term in RELEVANCE_TERMS)
+
+
 def process_article(entry, fetch_body: bool, groq: GroqClient | None) -> dict | None:
     """Bentuk satu row final.
 
@@ -108,6 +152,15 @@ def process_article(entry, fetch_body: bool, groq: GroqClient | None) -> dict | 
         return None
 
     analysis_text = (headline + " " + description_clean + " " + body).strip()
+
+    # PRE-FILTER relevansi: drop artikel off-topic SEBELUM call Groq supaya
+    # kuota harian (TPD) tidak habis untuk artikel yang toh akan dibuang.
+    # Berlaku juga untuk fallback rule-based (jangan simpan off-topic ke DB).
+    if not is_topically_relevant(analysis_text):
+        print(f"    skip off-topic (prefilter, no relevance term): {headline[:50]!r}",
+              file=sys.stderr)
+        return None
+
     now_iso = datetime.now(timezone.utc).isoformat()
     # Konvensi dual-language: kolom utama (headline, summary, keywords) = English,
     # kolom *_id = Indonesian original. `language` selalu "en" pasca refactor

@@ -1,15 +1,17 @@
 name: Daily News Scrape & Load
 
-# Schedule: setiap 6 jam di menit 17 UTC.
-# Perkiraan WIB: 07:17, 13:17, 19:17, 01:17.
-# Menit 17 dipilih supaya tidak tepat di awal jam, karena scheduled workflow
-# lebih rawan delay/drop saat load tinggi di menit 00.
+# Schedule: 1x sehari di 00:17 UTC (≈07:17 WIB).
+# Kenapa 1x/hari: kuota harian Groq (TPD, 200k token/hari) habis dalam SATU kali
+# sweep 24 jam × 59 keyword. Run tambahan di hari yang sama pasti kena TPD di
+# call pertama → berhenti tanpa hasil. Dulu sempat 4-12x/hari dan itu sia-sia:
+# hanya run pertama tiap hari yang benar-benar menghasilkan data.
+# Menit 17 dipilih supaya tidak tepat di awal jam (scheduled run rawan delay di menit 00).
 #
 # Window scrape = 24 jam TETAP untuk scheduled maupun manual run.
 # Manual workflow_dispatch bisa override `hours` kalau perlu backfill.
 on:
   schedule:
-    - cron: "17 0,6,12,18 * * *"
+    - cron: "17 0 * * *"
   workflow_dispatch:
     inputs:
       hours:

@@ -119,6 +119,42 @@ WHERE rn = 1
 """
 
 
+def _ensure_latest_view(
+    client: bigquery.Client,
+    project_id: str,
+    dataset: str,
+    table: str,
+    location: str,
+) -> None:
+    """(Re)create view `{table}_latest` secara idempotent tiap selesai load.
+
+    Loader membuat TABEL dasar otomatis, tapi VIEW `*_latest` sebelumnya HANYA
+    dibuat manual lewat infrastructure/bq_schema.sql. Akibatnya kalau dataset
+    pernah dibuat ulang, view hilang diam-diam dan web (yang query view) langsung
+    buta — persis insiden yang bikin web kosong padahal tabel `articles` berisi.
+
+    CREATE OR REPLACE VIEW tiap load menutup celah itu: idempotent, dan gratis
+    di free tier karena DDL metadata (bukan DML/scan data). Definisi harus tetap
+    sinkron dengan infrastructure/bq_schema.sql.
+    """
+    view_ref = f"{project_id}.{dataset}.{table}_latest"
+    source_ref = f"{project_id}.{dataset}.{table}"
+    sql = f"""
+CREATE OR REPLACE VIEW `{view_ref}` AS
+SELECT * EXCEPT(rn)
+FROM (
+  SELECT
+    *,
+    ROW_NUMBER() OVER (PARTITION BY id ORDER BY scraped_at DESC) AS rn
+  FROM `{source_ref}`
+)
+WHERE rn = 1
+"""
+    job = client.query(sql, location=location)
+    job.result()
+    print(f"[+] Ensured view {view_ref} (1 row per id)", file=sys.stderr)
+
+
 def load_to_bigquery(
     rows: list[dict],
     project_id: str,
@@ -184,6 +220,12 @@ def load_to_bigquery(
         if copy_job.errors:
             print(f"[!] Copy errors: {copy_job.errors}", file=sys.stderr)
             raise RuntimeError("BigQuery overwrite copy job had errors")
+
+        # Jaminan view selalu ada setelah data ter-load. Sengaja dibiarkan
+        # raise kalau gagal: view hilang = web buta, itu harus terlihat MERAH
+        # di CI, bukan gagal diam-diam. Data sudah aman di-load (copy sukses)
+        # dan re-run idempotent, jadi gagal di sini tidak merusak apa pun.
+        _ensure_latest_view(client, project_id, dataset, table, location)
 
         final_table = client.get_table(table_ref)
         print(f"[+] Staged {job.output_rows} rows; target now has "
